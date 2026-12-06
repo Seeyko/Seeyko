@@ -1,18 +1,29 @@
-// Cards in the look of the apps themselves: Moonjar pictures of their best
-// screens (Popote, Marmotti and Méli for Ciboulot; the garden and the frog
-// game for My Little Garden). Same build as the other cards.
+// Cards in the look of the apps themselves. Ciboulot: slices of real phones
+// (Popote listening to a recipe, Marmotti on a call), on the card's own paper.
+// My Little Garden: a Moonjar picture of the garden and the frog game.
 import { FONT, esc, r1, wrap, dataUri, svgDoc } from './lib/svg.mjs';
 import { crew } from './lib/build.mjs';
 
 const host = (u) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
 const LOOK = {
-  ciboulot: { paper: '#fbf7f1', ink: '#2a2118', text: '#5a4c3f', accent: '#9a5f12', line: '#e6dccf', button: '#9a5f12', pic: 'ciboulot/card.jpg', w: 455 },
+  ciboulot: { paper: '#fbf7f1', ink: '#2a2118', text: '#5a4c3f', accent: '#9a5f12', line: '#e6dccf', button: '#9a5f12', w: 524, wrap: 46,
+    slices: [{ pic: 'ciboulot/popote.jpg', w: 230, h: 158, at: 'mid' }, { pic: 'ciboulot/marmotti.jpg', w: 270, h: 191, at: 'bottom' }] },
   'my-little-garden': { paper: '#f8f4ea', ink: '#2b4a47', text: '#4f6662', accent: '#27635f', title: '#e2557f', line: '#e4dccb', button: '#e2557f', pic: 'mlg/card.jpg', w: 480 },
 };
 
 /** The Moonjar picture of the app, on the right of the wide card or across the top of the narrow one. */
 function picture(B, L, W, H, narrow, t0) {
+  if (L.slices) {
+    const k = narrow ? Math.min(1, (W - 36 - 16) / L.slices.reduce((s, c) => s + c.w, 0)) : 1;
+    let x = narrow ? 18 : W - 24 - L.slices.reduce((s, c) => s + c.w * k, 0) - 20 * (L.slices.length - 1);
+    return L.slices.map((c, i) => {
+      const w = c.w * k, h = c.h * k, y = c.at === 'bottom' ? H - h : (H - h) / 2;
+      const m = `<image href="${dataUri(c.pic)}" x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}"/>`;
+      x += w + (narrow ? 16 : 20);
+      return B.fade(m, t0 + 0.9 + i * 0.18, 0.4);
+    }).join('');
+  }
   const ratio = L.w / 250;
   const w = narrow ? W : L.w, h = narrow ? W / ratio : H;
   const x = narrow ? 0 : W - w, y = narrow ? H - h : 0;
@@ -25,7 +36,7 @@ export function appsCard(p, { narrow = false, t0 = 0 } = {}) {
   const tx = narrow ? 22 : 34;
   const strip = 200;
   const top = narrow ? strip : 0;
-  const desc = wrap(p.text, narrow ? 64 : 52);
+  const desc = wrap(p.text, narrow ? 64 : L.wrap || 52);
   const yType = top + (narrow ? 36 : 50), yTitle = yType + 37, yDesc = yTitle + 30, lh = 20;
   const yTags = yDesc + desc.length * lh - 4, th = 24;
   let H;
@@ -66,7 +77,7 @@ ${text}`;
   } else {
     defs += `<linearGradient id="af"><stop offset="0" stop-color="${L.paper}"/><stop offset=".14" stop-color="${L.paper}" stop-opacity="0"/></linearGradient>`;
     body = K.ground(`<rect width="${W}" height="${H}" fill="${L.paper}"/>`, tx + 170, H * 0.55) + `
-${pic}<rect x="${W - L.w}" width="${L.w}" height="${H}" fill="url(#af)"/>
+${pic}${L.slices ? '' : `<rect x="${W - L.w}" width="${L.w}" height="${H}" fill="url(#af)"/>`}
 ${text}`;
   }
   const fin = K.done();
