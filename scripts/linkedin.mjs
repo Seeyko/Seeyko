@@ -1,7 +1,8 @@
 // LinkedIn profile banner (1584x396): the same collage as the README hero.
 // Paper base with the text, Cathode (who holds the remote) standing above the
 // photo, and the three other themes as patches on the right: a blueprint
-// sheet, a terminal window and a Win95 window, each with its Blip.
+// sheet, a terminal window and a Win95 window. One Blip only, on the paper;
+// his place on the sheet is a dashed outline.
 // The SVG is animated like the hero; the PNGs are taken with reduced motion,
 // which is every patch at rest.
 //   node scripts/linkedin.mjs          -> linkedin/banner.svg
@@ -29,8 +30,8 @@ const KX = 238, KY = 88;     // Cathode, top-left, clear of the profile photo
 const TX = 420;              // text column
 const GROUND = 352;          // where the paper Blip stands
 const SHEET = { x: 948, y: 30, w: 344, h: 204, rot: -1.2, fs: 11, prism: { cx: 1150, cy: 128, s: 60 }, blipAt: { x: 976, y: 84, s: 3 } };
-const TERM = { x: 884, y: 212, w: 350, h: 140, fs: 12.5, torus: { cx: 1176, cy: 294, s: 42 }, blipAt: { x: 1052, y: 276, s: 3 } };
-const WIN = { x: 1270, y: 70, w: 260, h: 186, blipAt: { s: 2 } };
+const TERM = { x: 884, y: 212, w: 350, h: 140, fs: 12.5, torus: { cx: 1176, cy: 294, s: 42 } };
+const WIN = { x: 1270, y: 70, w: 260, h: 186 };
 const BX = 1262;             // the paper Blip, between the terminal and the right edge
 
 export function banner() {

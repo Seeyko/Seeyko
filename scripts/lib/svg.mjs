@@ -87,6 +87,25 @@ export function blip(theme, x, y, scale, { blink = true, flip = false } = {}) {
   const t = flip ? `translate(${x + 24 * scale},${y}) scale(${-scale},${scale})` : `translate(${x},${y}) scale(${scale})`;
   return `<g transform="${t}" shape-rendering="crispEdges">${pxPaths(g.px)}${blink ? `<g class="bk">${pxPaths(face)}</g>` : ''}</g>`;
 }
+/** Blip's silhouette as one open path (for a dashed construction outline), same placement as blip(). */
+export function blipOutline(x, y, scale, theme = 'default') {
+  const { px } = grid('blip-' + theme), has = (i, j) => px.has(`${i},${j}`);
+  const runs = (edges) => { // edges: "line,pos" -> merged runs along pos
+    const by = new Map();
+    for (const [l, p] of edges) { if (!by.has(l)) by.set(l, []); by.get(l).push(p); }
+    const out = [];
+    for (const [l, ps] of by) { ps.sort((a, b) => a - b); let a = ps[0], n = 1; for (let i = 1; i <= ps.length; i++) { if (ps[i] === a + n) n++; else { out.push([l, a, n]); a = ps[i]; n = 1; } } }
+    return out;
+  };
+  const hz = [], vt = [];
+  for (const k of px.keys()) {
+    const [i, j] = k.split(',').map(Number);
+    if (!has(i, j - 1)) hz.push([j, i]); if (!has(i, j + 1)) hz.push([j + 1, i]);
+    if (!has(i - 1, j)) vt.push([i, j]); if (!has(i + 1, j)) vt.push([i + 1, j]);
+  }
+  const X = (v) => r1(x + v * scale), Y = (v) => r1(y + v * scale);
+  return runs(hz).map(([j, i, n]) => `M${X(i)} ${Y(j)}h${r1(n * scale)}`).join('') + runs(vt).map(([i, j, n]) => `M${X(i)} ${Y(j)}v${r1(n * scale)}`).join('');
+}
 export const BLINK_CSS = `.bk{opacity:0;animation:bk 1.06s step-end infinite}@keyframes bk{0%{opacity:0}88%{opacity:1}100%{opacity:1}}`;
 
 /** Blip on his board (brand pose): 96x96 box. */
