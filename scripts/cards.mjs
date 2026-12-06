@@ -77,6 +77,56 @@ ${cells}<rect x="16" y="122" width="268" height="14" fill="#fff"/><path d="M16 1
     return { css, body, defs };
   },
 
+  // Relay: one post, approved by a human, fans out to every network.
+  relay() {
+    const or = '#ff5a1f', ink = '#1b1a19', key = '#ece9e3';
+    const T = 9; // seconds per loop
+    const O = [86, 104]; // where the lines leave the post
+    const nodes = [[128, 24, 'yt'], [172, 27, 'ig'], [214, 40, 'x'], [248, 66, 'in'], [270, 103, 'web']];
+    const line = ([x, y]) => `M${O[0]} ${O[1]}C${r1(O[0] + (x - O[0]) * 0.62)} ${O[1]} ${x} ${r1(y + (O[1] - y) * 0.72)} ${x} ${y}`;
+    const glyph = {
+      yt: `<rect x="-7.5" y="-5.2" width="15" height="10.4" rx="3.2" fill="${ink}"/><path d="M-2 -2.8V2.8L3 0z" fill="${key}"/>`,
+      ig: `<rect x="-6.3" y="-6.3" width="12.6" height="12.6" rx="3.6" fill="none" stroke="${ink}" stroke-width="1.7"/><circle r="2.9" fill="none" stroke="${ink}" stroke-width="1.7"/><circle cx="3.5" cy="-3.5" r="1" fill="${ink}"/>`,
+      x: `<path d="M-5.5 -6L5.5 6M5.5 -6L-5.5 6" fill="none" stroke="${ink}" stroke-width="2.1"/>`,
+      in: `<rect x="-7" y="-7" width="14" height="14" rx="2.4" fill="${ink}"/><path d="M-4.4 -1.6h2v5.4h-2zM-1 -1.6h1.9v.8c1.3 -1.6 4 -1.2 4 1.4v3.2h-2v-2.8c0 -1.5 -1.9 -1.5 -1.9 0v2.8h-2z" fill="${key}"/><circle cx="-3.4" cy="-4" r="1.2" fill="${key}"/>`,
+      web: `<circle r="6.6" fill="none" stroke="${ink}" stroke-width="1.6"/><ellipse rx="2.9" ry="6.6" fill="none" stroke="${ink}" stroke-width="1.4"/><path d="M-6.6 0H6.6" stroke="${ink}" stroke-width="1.4"/>`,
+    };
+    const hit = (i) => 38 + i * 1.5; // % of the loop when the post lands on network i
+    let css = `.rl{stroke-dasharray:1;animation:rl ${T}s linear infinite}@keyframes rl{0%,15%{stroke-dashoffset:1;opacity:1}27%{stroke-dashoffset:0}92%{stroke-dashoffset:0;opacity:1}97%,100%{stroke-dashoffset:0;opacity:0}}` +
+      `.rp{stroke-dasharray:.1 .9;stroke-dashoffset:.1;opacity:0;animation:rp ${T}s linear infinite}@keyframes rp{0%,28%{stroke-dashoffset:.1;opacity:0}29%{opacity:1}40%{stroke-dashoffset:-.9;opacity:1}41%,60%{stroke-dashoffset:.1;opacity:0}61%{opacity:1}72%{stroke-dashoffset:-.9;opacity:1}73%,100%{stroke-dashoffset:-.9;opacity:0}}` +
+      `.rd{animation:rd ${T}s step-end infinite}@keyframes rd{0%{opacity:1}13%{opacity:0}96%{opacity:1}}` +
+      `.ra{animation:ra ${T}s step-end infinite}@keyframes ra{0%{opacity:0}13%{opacity:1}96%{opacity:0}}` +
+      `.rk{transform-box:fill-box;transform-origin:center;animation:rk ${T}s cubic-bezier(.3,1.5,.5,1) infinite}@keyframes rk{0%,13%{transform:scale(0)}18%,96%{transform:scale(1)}100%{transform:scale(0)}}` +
+      `.rc{animation:rc ${T}s cubic-bezier(.6,0,.2,1) infinite}@keyframes rc{0%{transform:translate(122px,150px);opacity:0}3%{opacity:1}11%{transform:translate(58px,120px)}12.5%{transform:translate(58px,122px)}14%,18%{transform:translate(58px,120px);opacity:1}26%,100%{transform:translate(96px,152px);opacity:0}}` +
+      `.rg{animation:rg ${T}s ease-in-out infinite}@keyframes rg{0%,13%{opacity:.25}30%,90%{opacity:1}100%{opacity:.25}}`;
+    nodes.forEach((_, i) => {
+      css += `.rn${i}{transform-box:fill-box;transform-origin:center;animation:rn${i} ${T}s ease-out infinite}@keyframes rn${i}{0%,${hit(i) - 2}%{opacity:.34;transform:scale(.92)}${hit(i)}%{opacity:1;transform:scale(1.12)}${hit(i) + 3}%,93%{opacity:1;transform:scale(1)}98%,100%{opacity:.34;transform:scale(.92)}}` +
+        `.ro${i}{transform-box:fill-box;transform-origin:center;animation:ro${i} ${T}s cubic-bezier(.3,1.5,.5,1) infinite}@keyframes ro${i}{0%,${hit(i)}%{transform:scale(0)}${hit(i) + 4}%,93%{transform:scale(1)}97%,100%{transform:scale(0)}}`;
+    });
+    const paths = nodes.map(line);
+    const node = ([x, y, g], i) => `<g class="rn${i}"><rect x="${x - 13}" y="${y - 13}" width="26" height="26" rx="7" fill="${key}"/><rect x="${x - 13}" y="${y + 8}" width="26" height="5" rx="2.5" fill="#000" fill-opacity=".1"/><g transform="translate(${x},${y})">${glyph[g]}</g></g>` +
+      `<g class="ro${i}"><circle cx="${x + 12}" cy="${y - 12}" r="5.2" fill="${or}" stroke="#0b0b0c" stroke-width="1.6"/><path d="M${x + 9.7} ${y - 12}l1.7 1.7 3.1 -3.4" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+    const body = `<rect ${BLEED} fill="#0b0b0c"/><rect ${BLEED} fill="url(#rgl)"/>
+<g class="rg" fill="none" stroke-linecap="round"><g stroke="${or}" stroke-width="5" stroke-opacity=".5" filter="url(#rbl)">${paths.map((d, i) => `<path class="rl" pathLength="1" style="animation-delay:${(i * 0.08).toFixed(2)}s" d="${d}"/>`).join('')}</g>
+<g stroke="#ff7a45" stroke-width="1.6">${paths.map((d, i) => `<path class="rl" pathLength="1" style="animation-delay:${(i * 0.08).toFixed(2)}s" d="${d}"/>`).join('')}</g></g>
+<g class="mo" fill="none" stroke="#ffd9c7" stroke-width="2" stroke-linecap="round">${paths.map((d) => `<path class="rp" pathLength="1" d="${d}"/>`).join('')}</g>
+${nodes.map(node).join('')}
+<g font-family="${FONT.sans}">
+<rect x="14" y="26" width="72" height="78" rx="7" fill="#17171a"/>
+<rect class="rd" x="14.5" y="26.5" width="71" height="77" rx="6.5" fill="none" stroke="#5a5a60" stroke-dasharray="4 3"/>
+<rect class="ra" x="14.5" y="26.5" width="71" height="77" rx="6.5" fill="none" stroke="${or}"/>
+<circle cx="27" cy="39" r="5.5" fill="#3a3a40"/><rect x="36" y="34.5" width="26" height="3.6" rx="1.8" fill="#6a6a70"/><rect x="36" y="40.6" width="16" height="3" rx="1.5" fill="#3f3f45"/>
+<rect x="22" y="51" width="56" height="3.4" rx="1.7" fill="#d9d6d0"/><rect x="22" y="57.6" width="50" height="3.4" rx="1.7" fill="#d9d6d0"/><rect x="22" y="64.2" width="33" height="3.4" rx="1.7" fill="#d9d6d0"/>
+<rect x="22" y="73" width="56" height="23" rx="3.5" fill="#26262b"/><path d="M22 96l15 -13 9 8 8 -5 24 10z" fill="#3a3a41"/><circle cx="68" cy="80" r="3" fill="${or}" fill-opacity=".85"/>
+<g class="rk"><circle cx="84" cy="28" r="9" fill="${or}" stroke="#0b0b0c" stroke-width="2"/><path d="M79.8 28.2l3 3 5.4 -6" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="rd"><rect x="18.5" y="112.5" width="63" height="19" rx="9.5" fill="#101012" stroke="#5a5a60"/><text x="50" y="125.6" font-size="10.5" fill="#d9d6d0" text-anchor="middle" font-weight="600">approve</text></g>
+<g class="ra"><rect x="18.5" y="112.5" width="63" height="19" rx="9.5" fill="${or}" stroke="${or}"/><text x="50" y="125.6" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">approved</text></g>
+</g>
+<g class="mo"><g class="rc"><path d="M0 0v13.5l3.6 -3.3 2.6 5.8 2.4 -1.1 -2.6 -5.7h4.9z" fill="#fff" stroke="#111" stroke-width="1" stroke-linejoin="round"/></g></g>`;
+    const defs = `<radialGradient id="rgl" gradientUnits="userSpaceOnUse" cx="96" cy="112" r="230"><stop offset="0" stop-color="${or}" stop-opacity=".2"/><stop offset=".5" stop-color="${or}" stop-opacity=".05"/><stop offset="1" stop-color="${or}" stop-opacity="0"/></radialGradient><filter id="rbl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>`;
+    return { css: css + `@media (prefers-reduced-motion:reduce){.rd{display:none}}`, body, defs };
+  },
+
   // Skoolbook: a class library, books go out and come back.
   skoolbook() {
     const pal = ['#b95c3a', '#3d7a73', '#a8822a', '#2c2825', '#d9a48f', '#5a9d95', '#e3c98a', '#8c4329'];
@@ -121,6 +171,7 @@ const S = {
   blueprint: { font: FONT.mono, cw: 7.85, fs: 13, bg: '#003366', border: '#5c85ad', type: '#00ffff', title: '#ffffff', desc: '#e6eef6', url: '#ffd700', tagStroke: '#00ffff', tagText: '#ffffff', tagFill: 'none', titleExtra: 'letter-spacing="2"', grid: true },
   default: { font: FONT.sans, cw: 6.75, fs: 13.5, bg: '#f8f7f4', border: '#ddd8cf', type: '#2f6b64', title: '#2c2825', desc: '#5c5650', url: '#756d64', tagStroke: 'none', tagText: '#5c5650', tagFill: '#ebe8e1', titleExtra: 'letter-spacing="-.5"', round: 10 },
   'paper-clay': { font: FONT.sans, cw: 6.75, fs: 13.5, bg: '#f8f7f4', border: '#ddd8cf', type: '#b95c3a', title: '#2c2825', desc: '#5c5650', url: '#756d64', tagStroke: 'none', tagText: '#5c5650', tagFill: '#ebe8e1', titleExtra: 'letter-spacing="-.5"', round: 10 },
+  relay: { font: FONT.sans, cw: 6.75, fs: 13.5, bg: '#0b0b0c', border: '#2c2c30', type: '#ff5a1f', title: '#f7f6f3', desc: '#b9b6b0', url: '#8d8a85', tagStroke: '#3a3a3f', tagText: '#e8e6e1', tagFill: '#161618', titleExtra: 'letter-spacing="-.5"', round: 10 },
   retro90s: { font: FONT.win, cw: 6.9, fs: 13, bg: '#c0c0c0', border: '#404040', type: '#ffffff', title: '#000080', desc: '#000000', url: '#0000ff', tagStroke: '#000', tagText: '#000', tagFill: '#c0c0c0', win: true },
 };
 

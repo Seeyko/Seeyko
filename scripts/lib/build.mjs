@@ -172,8 +172,8 @@ export function builder({ end, id = 'b', tint = {}, scale = 2 }) {
 
 /** When each image of the README starts and stops building (seconds since page load). */
 export const PLAN = (() => {
-  const order = ['hero', 'chips', 'label-now', 'card-alcoria', 'label-projects', 'card-ride-my-park', 'card-ciboulot', 'card-my-little-garden', 'card-gyrodex', 'label-archive', 'card-skoolbook', 'card-teach-tools', 'footer'];
-  const start = { hero: 0, chips: 3.9, 'label-now': 4.5, 'card-alcoria': 4.8, 'label-projects': 6.0, 'card-ride-my-park': 6.2, 'card-ciboulot': 7.0, 'card-my-little-garden': 7.8, 'card-gyrodex': 8.6, 'label-archive': 9.5, 'card-skoolbook': 9.7, 'card-teach-tools': 10.5, footer: 11.6 };
+  const order = ['hero', 'chips', 'label-now', 'card-alcoria', 'label-projects', 'card-ride-my-park', 'card-ciboulot', 'card-my-little-garden', 'card-gyrodex', 'card-relay', 'label-archive', 'card-skoolbook', 'card-teach-tools', 'footer'];
+  const start = { hero: 0, chips: 3.9, 'label-now': 4.5, 'card-alcoria': 4.8, 'label-projects': 6.0, 'card-ride-my-park': 6.2, 'card-ciboulot': 7.0, 'card-my-little-garden': 7.8, 'card-gyrodex': 8.6, 'card-relay': 9.4, 'label-archive': 10.3, 'card-skoolbook': 10.5, 'card-teach-tools': 11.3, footer: 12.4 };
   return { order, start };
 })();
 
