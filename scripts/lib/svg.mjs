@@ -13,7 +13,6 @@ export const FONT = {
   win: "Tahoma,'MS Sans Serif',Verdana,'Segoe UI',Geneva,sans-serif",
   fun: "'Comic Sans MS','Comic Sans','Chalkboard SE','Comic Neue',cursive,sans-serif",
   page: "'Times New Roman',Times,serif",
-  cond: "'Barlow Condensed','Arial Narrow','Roboto Condensed','Helvetica Neue Condensed','Liberation Sans Narrow',Impact,sans-serif",
   hand: "'Architects Daughter','Segoe Print','Bradley Hand','Comic Sans MS','Chalkboard SE',cursive",
 };
 
@@ -82,7 +81,6 @@ export function blip(theme, x, y, scale, { blink = true, flip = false } = {}) {
     const base = g.px.get(`8,${yy % 2 ? 17 : 18}`);
     for (let xx = 8; xx <= 14; xx++) {
       const c = g.px.get(`${xx},${yy}`);
-      if (c === '#ff4655') continue; // fps mic LED stays on
       if (c !== base) face.set(`${xx},${yy}`, base);
     }
   }
@@ -101,6 +99,11 @@ export function blipSkate(x, y, scale) {
 export function sprite(name, x, y, scale) {
   const g = grid(name);
   return `<g transform="translate(${x},${y}) scale(${scale})" shape-rendering="crispEdges">${pxPaths(g.px)}</g>`;
+}
+
+/** A file of brand/ as a data: URI (the SVGs cannot load anything external). */
+export function dataUri(rel, mime = 'image/jpeg') {
+  return `data:${mime};base64,${fs.readFileSync(path.join(ROOT, 'brand', rel)).toString('base64')}`;
 }
 
 /** Heartbit: pixel heart with the blinking green bit. 70x60 box. */

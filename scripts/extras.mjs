@@ -1,9 +1,8 @@
 // Section labels, link chips and the footer. These sit straight on GitHub's
 // page background, so each has a dark build (terminal) and a light one (paper).
-import { FONT, esc, heartbit, sprite, svgDoc, BIT_CSS } from './lib/svg.mjs';
-import * as T3 from './lib/three.mjs';
+import { FONT, esc, heartbit, svgDoc, BIT_CSS } from './lib/svg.mjs';
 
-/** text: "projets", or { dir, title } when the folder name and the heading differ. */
+/** text: "projects", or { dir, title } when the folder name and the heading differ. */
 export function label(spec, { variant = 'dark', narrow = false } = {}) {
   const W = narrow ? 480 : 900, H = 44;
   const text = typeof spec === 'string' ? spec : spec.title;
@@ -33,19 +32,13 @@ export function chip(text, { variant = 'dark' } = {}) {
 }
 
 export function footer(cfg, { variant = 'dark', narrow = false } = {}) {
-  const W = narrow ? 480 : 900, H = 184;
+  const W = narrow ? 480 : 900, H = 56;
   const dark = variant === 'dark';
-  const mesh = T3.heartWire();
-  const cx = W / 2, cy = 66;
-  const K = T3.keys(mesh, { cx, cy, s: 58, D: 3.6, N: 24, rot: (t) => T3.compose(T3.Rx(0.1), T3.Ry(t * T3.TAU)) });
-  const css = BIT_CSS;
   const ink = dark ? '#c6f0b8' : '#5c5650';
-  const tw = cfg.footer.length * (dark ? 7.9 : 6.6);
-  const x0 = cx - (tw + 26) / 2;
-  const body = `${dark ? `<g filter="url(#hg)">` : '<g>'}${T3.wire(mesh, K, { dur: 9, stroke: '#ff3333', width: 1.5, far: 0.22 })}</g>
-<ellipse cx="${cx}" cy="136" rx="46" ry="4" fill="${dark ? '#ff3333' : '#2c2825'}" opacity=".13"/>
-${sprite(dark ? 'cathode' : 'cathode-default', cx - 128, 92, 2)}
-${heartbit(x0, 157, 2)}<text x="${x0 + 26}" y="168" font-size="13" fill="${ink}" font-family="${dark ? FONT.mono : FONT.sans}">${esc(cfg.footer)}</text>`;
-  const defs = `<filter id="hg" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
-  return svgDoc({ w: W, h: H, label: cfg.footer, css, defs, body });
+  const tw = cfg.footer.length * (dark ? 7.9 : 6.6) + 26;
+  const x0 = Math.round((W - tw) / 2), y = 23;
+  const rule = dark ? `stroke="#1f521f" stroke-dasharray="2 4"` : `stroke="#ddd8cf"`;
+  const body = `<path d="M0 ${y + 6.5}H${x0 - 18}M${Math.round(x0 + tw + 18)} ${y + 6.5}H${W}" ${rule}/>
+${heartbit(x0, y, 2)}<text x="${x0 + 26}" y="${y + 11}" font-size="13" fill="${ink}" font-family="${dark ? FONT.mono : FONT.sans}">${esc(cfg.footer)}</text>`;
+  return svgDoc({ w: W, h: H, label: cfg.footer, css: BIT_CSS, body });
 }

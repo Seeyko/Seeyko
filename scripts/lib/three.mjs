@@ -65,10 +65,6 @@ export function cube() {
   for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) V.push([x * 0.6, y * 0.6, z * 0.6]);
   return convex(V);
 }
-/** Waypoint diamond: tall octahedron. */
-export function diamond() {
-  return convex([[0, 1.05, 0], [0, -1.05, 0], [0.62, 0, 0], [-0.62, 0, 0], [0, 0, 0.62], [0, 0, -0.62]]);
-}
 /** Blip's cursor silhouette (24-grid outline) extruded into a prism. */
 export function cursorPrism() {
   // outline in sprite pixels: tip (6,1), slope to (18,12), body down to y=21
@@ -86,33 +82,6 @@ export function torus(nu = 12, nv = 6, R = 0.72, r = 0.3) {
   }
   return { V, E, F: [] };
 }
-/** Heart outline extruded: two outlines and the ribs between them. */
-export function heartWire(n = 30, depth = 0.26) {
-  const V = [], E = [];
-  for (const z of [-depth, depth]) for (let i = 0; i < n; i++) {
-    const t = (i / n) * TAU, s = Math.sin(t);
-    V.push([(16 * s * s * s) / 17, (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t) + 2.5) / 17, z]);
-  }
-  for (let i = 0; i < n; i++) {
-    E.push({ a: i, b: (i + 1) % n }, { a: n + i, b: n + ((i + 1) % n) });
-    if (i % 2 === 0) E.push({ a: i, b: n + i });
-  }
-  return { V, E, F: [] };
-}
-/** Points on the heart surface the site uses (Taubin), y up. */
-export function heartCloud(n = 120) {
-  const f = (x, y, z) => Math.pow(x * x + 2.25 * y * y + z * z - 1, 3) - x * x * z * z * z - 0.1125 * y * y * z * z * z;
-  const P = [];
-  for (let i = 0; i < n; i++) {
-    const t = Math.acos(1 - (2 * (i + 0.5)) / n), ph = i * Math.PI * (3 - Math.sqrt(5));
-    const d = [Math.sin(t) * Math.cos(ph), Math.sin(t) * Math.sin(ph), Math.cos(t)];
-    let lo = 0, hi = 2.2;
-    for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if (f(d[0] * m, d[1] * m, d[2] * m) < 0) lo = m; else hi = m; }
-    P.push([d[0] * lo * 0.8, d[2] * lo * 0.8 - 0.08, d[1] * lo * 0.8]);
-  }
-  return { V: P, E: [], F: [] };
-}
-
 /**
  * Rotate + project every vertex for N keyframes of one loop.
  * rot(t) -> 3x3 matrix, t in [0,1). Returns N+1 keys (last == first).
@@ -185,20 +154,6 @@ export function hiddenLine(mesh, K, { dur, stroke, width = 1.5, dash = '4 4', hi
   return `<g fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" ${attrs}>${both(mo, st)}</g>`;
 }
 
-/** Depth-sized dots. colour(i) -> fill. */
-export function cloud(mesh, K, { dur, colour, rMin = 0.8, rMax = 2.6 }) {
-  const zr = Math.max(...mesh.V.map((v) => Math.hypot(...v)));
-  let mo = '', st = '';
-  mesh.V.forEach((_, i) => {
-    const cx = K.map((k) => r1(k.P[i][0])), cy = K.map((k) => r1(k.P[i][1]));
-    const t = K.map((k) => Math.min(1, Math.max(0, (k.P[i][2] + zr) / (2 * zr))));
-    const rr = t.map((v) => (rMin + (rMax - rMin) * v).toFixed(1)), op = t.map((v) => (0.25 + 0.75 * v).toFixed(2));
-    const base = `cx="${cx[0]}" cy="${cy[0]}" r="${rr[0]}" fill="${colour(i)}" opacity="${op[0]}"`;
-    mo += `<circle ${base}>${anim('cx', cx, dur)}${allSame(cy) ? '' : anim('cy', cy, dur)}${anim('r', rr, dur)}${anim('opacity', op, dur)}</circle>`;
-    st += `<circle ${base}/>`;
-  });
-  return both(mo, st);
-}
 export const spinY = (tilt = 0.35, roll = 0) => (t) => compose(Rz(roll), Rx(tilt), Ry(t * TAU));
 export const tumble = (tilt = 0.5) => (t) => compose(Rx(tilt + t * TAU), Ry(t * TAU));
 export { TAU };

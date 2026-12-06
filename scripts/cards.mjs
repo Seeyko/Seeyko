@@ -1,30 +1,13 @@
 // Project cards. One theme of the site per card, one small animated scene
 // ("vignette") per project. Vignettes are drawn on a 300x140 canvas and may
 // bleed sideways (the narrow layout shows a wider slice of them).
-import { FONT, esc, r1, wrap, lines, blip, blipSkate, svgDoc, BLINK_CSS } from './lib/svg.mjs';
+import { FONT, esc, r1, wrap, lines, svgDoc, BLINK_CSS } from './lib/svg.mjs';
 
 const host = (u) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
 const BLEED = `x="-90" y="0" width="480" height="140"`;
 
 // ------------------------------------------------------------- vignettes
 const V = {
-  // Ride My Park: Blip rides across a map while the pins drop.
-  'ride-my-park'() {
-    const pins = [[38, 44], [86, 96], [128, 36], [176, 78], [222, 40], [262, 100], [-40, 84], [338, 60]];
-    let css = `.pin{transform-box:fill-box;transform-origin:50% 100%;animation:pin 7s cubic-bezier(.3,1.5,.5,1) infinite both}@keyframes pin{0%,6%{transform:scale(0)}11%,92%{transform:scale(1)}97%,100%{transform:scale(0)}}` +
-      `.ring{transform-box:fill-box;transform-origin:center;animation:ring 2.2s ease-out infinite}@keyframes ring{0%{transform:scale(.3);opacity:.9}100%{transform:scale(2.6);opacity:0}}` +
-      `.ride{animation:ride 7s linear infinite}@keyframes ride{from{transform:translateX(-150px)}to{transform:translateX(400px)}}` +
-      `.ollie{transform-box:fill-box;transform-origin:50% 90%;animation:ollie 2.3s cubic-bezier(.3,0,.4,1) infinite}@keyframes ollie{0%,52%{transform:translateY(0) rotate(0)}66%{transform:translateY(-15px) rotate(-10deg)}80%{transform:translateY(0) rotate(0)}85%{transform:translateY(-2px) rotate(0)}90%,100%{transform:translateY(0) rotate(0)}}` +
-      `.dash{animation:dash 1.2s linear infinite}@keyframes dash{to{stroke-dashoffset:-16}}`;
-    const body = `<rect ${BLEED} fill="#07100a"/>
-<g fill="none" stroke="#1f521f" stroke-width="1.1"><path d="M-90 26L60 18 150 30 250 14 390 24M-90 70L40 66 120 74 210 60 390 72M-90 118L70 112 180 124 390 110M20 -4L32 60 26 144M108 -4L116 70 104 144M196 -4L204 62 214 144M288 -4L280 74 292 144M-30 -4L-22 144M350 -4L344 144"/></g>
-<path d="M-90 104C-20 80 40 126 96 96S176 44 232 70 330 96 390 60" fill="none" stroke="#33ff00" stroke-opacity=".5" stroke-width="1.6" stroke-dasharray="5 3" class="dash"/>
-<path d="M150 30L210 60 204 62 116 70z" fill="#33ff00" fill-opacity=".07"/>
-${pins.map(([x, y], i) => `<g style="animation-delay:${(i * 0.3 % 2.2).toFixed(1)}s" class="ring"><circle cx="${x}" cy="${y}" r="5" fill="none" stroke="#ffb000" stroke-width="1"/></g><g class="pin" style="animation-delay:${(i * 0.18).toFixed(2)}s"><path d="M${x} ${y}l-5 -8a6 6 0 1 1 10 0z" fill="#ffb000"/><circle cx="${x}" cy="${y - 11.5}" r="2" fill="#07100a"/></g>`).join('')}
-<g class="ride"><g class="ollie">${blipSkate(0, 74, 0.62)}</g></g>`;
-    return { css, body };
-  },
-
   // Ciboulot: everything said to Siri, Claude or the apps lands in one memory.
   ciboulot(p) {
     const cy = '#00ffff', yel = '#ffd700';
@@ -43,7 +26,7 @@ ${pins.map(([x, y], i) => `<g style="animation-delay:${(i * 0.3 % 2.2).toFixed(1
 ${ins.map((t, i) => box(18, ys[i], 54, t, cy)).join('')}${outs.map((t, i) => box(228, ys[i], 60, t, yel)).join('')}
 <circle class="spin" cx="150" cy="70" r="33" fill="none" stroke="${cy}" stroke-opacity=".6" stroke-width="1" stroke-dasharray="3 5"/>
 <g class="mem"><circle cx="150" cy="70" r="26" fill="#002244" stroke="#fff" stroke-width="1.5"/><circle cx="150" cy="70" r="21.5" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width=".8"/></g>
-<text x="150" y="73.5" font-size="10" fill="#fff" text-anchor="middle" font-weight="700">mémoire</text>
+<text x="150" y="73.5" font-size="10" fill="#fff" text-anchor="middle" font-weight="700">memory</text>
 </g>`;
     const defs = `<pattern id="cg1" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width=".6"/></pattern><pattern id="cg2" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#fff" stroke-opacity=".15" stroke-width=".8"/></pattern>`;
     return { css, body, defs };
@@ -115,18 +98,18 @@ ${cells}<rect x="16" y="122" width="268" height="14" fill="#fff"/><path d="M16 1
 
   // Teach Tools: pick what to generate, it fills up.
   'teach-tools'() {
-    const cream = '#f4efe5', amber = '#e8a33d';
+    const g = '#33ff00', dim = '#25b000', amber = '#ffb000';
     const css = `.ts{opacity:0;animation:ts 5s step-end infinite}.ts1{animation-name:ts1}@keyframes ts{0%{opacity:1}50%{opacity:0}}@keyframes ts1{0%{opacity:0}50%{opacity:1}}` +
-      `.fill{transform-box:fill-box;transform-origin:0 50%;animation:fill 2.5s cubic-bezier(.3,0,.2,1) infinite}@keyframes fill{0%,12%{transform:scaleX(0)}80%,100%{transform:scaleX(1)}}` +
+      `.fill{opacity:0;animation:f0 2.5s step-end infinite}` +
       `.ok{opacity:0;animation:ok 2.5s step-end infinite}@keyframes ok{0%{opacity:0}80%{opacity:1}}`;
-    const row = (i, t) => `<rect class="ts ts${i}" x="24" y="${40 + i * 30}" width="252" height="26" fill="${amber}" fill-opacity=".22"/><rect class="ts ts${i}" x="24" y="${40 + i * 30}" width="3" height="26" fill="#ffc965"/><text x="38" y="${58 + i * 30}" font-size="14" letter-spacing="1.6" fill="${cream}" font-weight="700">${t}</text><g class="ts ts${i}"><path class="ok" d="M252 ${52 + i * 30}l4 4 8 -9" fill="none" stroke="#a3d660" stroke-width="2.2"/></g>`;
-    const body = `<rect ${BLEED} fill="url(#tsky)"/><rect x="-90" y="104" width="480" height="40" fill="#d9b67c"/><rect x="-60" y="74" width="70" height="32" fill="#c9a878"/><rect x="296" y="62" width="60" height="44" fill="#b99362"/><rect x="340" y="80" width="50" height="26" fill="#c9a878"/>
-<g font-family="${FONT.cond}"><rect x="24" y="12" width="252" height="118" fill="#11100e" fill-opacity=".84"/><rect x="24" y="12" width="252" height="3" fill="${amber}"/>
-<text x="38" y="32" font-size="10.5" letter-spacing="2.4" fill="#ffc965" font-weight="700">GÉNÉRER</text>
-${row(0, 'EXERCICES')}${row(1, 'IMAGES')}
-<rect x="38" y="110" width="224" height="6" fill="${cream}" fill-opacity=".16"/><rect class="fill" x="38" y="110" width="224" height="6" fill="${amber}"/></g>`;
-    const defs = `<linearGradient id="tsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d7fb6"/><stop offset=".7" stop-color="#efdcb5"/></linearGradient>`;
-    return { css, body, defs };
+    const row = (i, t) => `<rect class="ts ts${i}" x="20" y="${46 + i * 26}" width="260" height="22" fill="${g}" fill-opacity=".1"/><text class="ts ts${i}" x="28" y="${61.5 + i * 26}" font-size="13" fill="${amber}">&gt;</text><text x="46" y="${61.5 + i * 26}" font-size="13" fill="${g}" font-weight="700">${t}</text><g class="ts ts${i}"><text class="ok" x="272" y="${61.5 + i * 26}" font-size="12" fill="${amber}" text-anchor="end">done</text></g>`;
+    const N = 20, bar = Array.from({ length: N }, (_, k) => `<rect class="fill f${k}" x="${29 + k * 12.2}" y="113" width="9.2" height="10" fill="${g}"/>`).join('');
+    const body = `<rect ${BLEED} fill="#07100a"/>
+<g font-family="${FONT.mono}"><text x="20" y="30" font-size="13"><tspan fill="${amber}">$</tspan><tspan fill="#d8ffcc"> generate</tspan><tspan fill="${dim}"> --with ai</tspan></text>
+${row(0, 'exercises')}${row(1, 'images')}
+<rect x="24.5" y="108.5" width="251" height="19" fill="none" stroke="#1f521f"/>${bar}</g>`;
+    const steps = Array.from({ length: N }, (_, k) => `.f${k}{animation-name:f${k}}@keyframes f${k}{0%{opacity:0}${(10 + (k * 68) / N).toFixed(1)}%{opacity:1}}`).join('');
+    return { css: css + steps + `@media (prefers-reduced-motion:reduce){.fill,.ts0,.ts0 .ok{opacity:1}}`, body };
   },
 };
 
@@ -137,7 +120,6 @@ const S = {
   default: { font: FONT.sans, cw: 6.75, fs: 13.5, bg: '#f8f7f4', border: '#ddd8cf', type: '#2f6b64', title: '#2c2825', desc: '#5c5650', url: '#756d64', tagStroke: 'none', tagText: '#5c5650', tagFill: '#ebe8e1', titleExtra: 'letter-spacing="-.5"', round: 10 },
   'paper-clay': { font: FONT.sans, cw: 6.75, fs: 13.5, bg: '#f8f7f4', border: '#ddd8cf', type: '#b95c3a', title: '#2c2825', desc: '#5c5650', url: '#756d64', tagStroke: 'none', tagText: '#5c5650', tagFill: '#ebe8e1', titleExtra: 'letter-spacing="-.5"', round: 10 },
   retro90s: { font: FONT.win, cw: 6.9, fs: 13, bg: '#c0c0c0', border: '#404040', type: '#ffffff', title: '#000080', desc: '#000000', url: '#0000ff', tagStroke: '#000', tagText: '#000', tagFill: '#c0c0c0', win: true },
-  fps: { font: FONT.cond, cw: 7.4, fs: 14, bg: '#4d7fb6', border: '#2a1c0e', type: '#ffc965', title: '#f4efe5', desc: '#d9d1c2', url: '#c8bfae', tagStroke: '#e8a33d', tagText: '#f4efe5', tagFill: 'none', titleExtra: 'letter-spacing="1.2"', glass: true },
 };
 
 export function card(p, { narrow = false } = {}) {
@@ -146,24 +128,19 @@ export function card(p, { narrow = false } = {}) {
   const tx = narrow ? 22 : 34;
   const textW = narrow ? W - 2 * tx : 520;
   const cpl = Math.floor(textW / st.cw);
-  const desc = wrap(st.fps ? p.text : p.text, cpl);
+  const desc = wrap(p.text, cpl);
   const top = narrow ? 150 : 0;
   const yType = top + (st.win ? 54 : 46), yTitle = yType + 32, yDesc = yTitle + 27, lh = 19;
   const yTags = yDesc + desc.length * lh - 2;
   const H = narrow ? yTags + 40 : 198;
   const v = V[p.id](p);
   const vx = narrow ? 16 : W - 300 - 20, vy = narrow ? (st.win ? 34 : 16) : (st.win ? 42 : 29), vw = narrow ? W - 32 : 300;
-  const title = st.fps || p.style === 'fps' || p.style === 'terminal' && false ? p.title.toUpperCase() : p.title;
   let css = (v.css || '') + BLINK_CSS;
   let defs = (v.defs || '') + `<clipPath id="card"><rect width="${W}" height="${H}" rx="${st.round || 8}"/></clipPath><clipPath id="vg"><rect x="${vx}" y="${vy}" width="${vw}" height="140" rx="${st.win ? 0 : 5}"/></clipPath>`;
   let bg = `<rect width="${W}" height="${H}" fill="${st.bg}"/>`;
   if (st.grid) {
     defs += `<pattern id="kg1" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#fff" stroke-opacity=".06" stroke-width=".6"/></pattern><pattern id="kg2" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#fff" stroke-opacity=".13" stroke-width=".8"/></pattern>`;
     bg += `<rect width="${W}" height="${H}" fill="url(#kg1)"/><rect width="${W}" height="${H}" fill="url(#kg2)"/><rect x="7" y="7" width="${W - 14}" height="${H - 14}" fill="none" stroke="#fff" stroke-opacity=".45"/>`;
-  }
-  if (st.glass) {
-    defs += `<linearGradient id="fsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d7fb6"/><stop offset=".72" stop-color="#efdcb5"/><stop offset=".72" stop-color="#d9b67c"/><stop offset="1" stop-color="#c79a5c"/></linearGradient>`;
-    bg = `<rect width="${W}" height="${H}" fill="url(#fsky)"/><rect x="10" y="${narrow ? top + 8 : 10}" width="${narrow ? W - 20 : 548}" height="${narrow ? H - top - 18 : H - 20}" fill="#11100e" fill-opacity=".86"/><rect x="10" y="${narrow ? top + 8 : 10}" width="${narrow ? W - 20 : 548}" height="3" fill="#e8a33d"/>`;
   }
   if (st.win) {
     defs += `<linearGradient id="wnav"><stop offset="0" stop-color="#000080"/><stop offset="1" stop-color="#1084d0"/></linearGradient>`;
@@ -179,20 +156,20 @@ export function card(p, { narrow = false } = {}) {
     tags += `<text x="${x + w / 2}" y="${yTags + 14.5}" font-size="11" fill="${st.tagText}" text-anchor="middle">${esc(t)}</text>`;
     x += w + 7;
   }
-  const typeTxt = p.type + (p.archived ? ' · ARCHIVÉ' : '');
+  const typeTxt = p.type + (p.archived ? ' · ARCHIVED' : '');
   const urlX = narrow ? W - tx : tx + textW;
   const head = st.win
     ? `<text x="12" y="20.5" font-size="12" font-weight="700" fill="#fff">${esc(host(p.url))}</text><text x="${tx}" y="${yType}" font-size="11" fill="#404040" letter-spacing="1">${esc(typeTxt)}</text>`
     : `<text x="${tx}" y="${yType}" font-size="11" fill="${st.type}" letter-spacing="${st.font === FONT.mono ? 1.2 : 1.8}" font-weight="600">${esc(typeTxt)}</text><text x="${urlX}" y="${yType}" font-size="11.5" fill="${st.url}" text-anchor="end">${esc(host(p.url))} ↗</text>`;
   const titleEl = st.win
     ? `<text x="${tx}" y="${yTitle}" font-family="${FONT.page}" font-size="29" font-weight="700" fill="#000080">${esc(p.title)}</text>`
-    : `<text x="${tx}" y="${yTitle}" font-size="${p.style === 'fps' ? 28 : 25}" font-weight="700" fill="${st.title}" ${st.titleExtra || ''}${p.style === 'terminal' ? ' filter="url(#tglow)"' : ''}>${esc(p.style === 'fps' || p.style === 'blueprint' ? p.title.toUpperCase() : p.style === 'terminal' ? '> ' + p.title : p.title)}</text>`;
+    : `<text x="${tx}" y="${yTitle}" font-size="25" font-weight="700" fill="${st.title}" ${st.titleExtra || ''}${p.style === 'terminal' ? ' filter="url(#tglow)"' : ''}>${esc(p.style === 'blueprint' ? p.title.toUpperCase() : p.style === 'terminal' ? '> ' + p.title : p.title)}</text>`;
   if (p.style === 'terminal') defs += `<filter id="tglow" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><pattern id="cscan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" opacity=".34"/></pattern>`;
   const body = `<g clip-path="url(#card)">${bg}
 <g clip-path="url(#vg)"><svg x="${vx}" y="${vy}" width="${vw}" height="140" viewBox="${r1((300 - vw) / 2)} 0 ${vw} 140" overflow="hidden">${v.body}</svg></g>
-<rect x="${vx + 0.5}" y="${vy + 0.5}" width="${vw - 1}" height="139" rx="${st.win ? 0 : 5}" fill="none" stroke="${st.win ? '#404040' : st.border}"${p.style === 'fps' ? ' stroke-opacity=".5"' : ''}/>
+<rect x="${vx + 0.5}" y="${vy + 0.5}" width="${vw - 1}" height="139" rx="${st.win ? 0 : 5}" fill="none" stroke="${st.win ? '#404040' : st.border}"/>
 ${head}${titleEl}
-${lines(desc, tx, yDesc, lh, `font-size="${st.fs}" fill="${st.desc}"${p.style === 'fps' ? ' letter-spacing=".5"' : ''}`)}
+${lines(desc, tx, yDesc, lh, `font-size="${st.fs}" fill="${st.desc}"`)}
 ${tags}
 ${st.scan ? `<rect width="${W}" height="${H}" fill="url(#cscan)"/>` : ''}</g>
 ${st.win ? '' : `<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="${(st.round || 8) - 0.5}" fill="none" stroke="${st.border}"/>`}`;

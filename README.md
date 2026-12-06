@@ -3,7 +3,7 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/hero-dark-narrow.svg">
   <source media="(max-width: 600px)" srcset="assets/hero-light-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img src="assets/hero-light.svg" width="100%" alt="Tom Andrieu. Cofondateur d'Alcoria · Product Builder.">
+  <img src="assets/hero-light.svg" width="100%" alt="Tom Andrieu. Co-founder of Alcoria · Product Builder.">
 </picture></a>
 
 <p>
@@ -16,61 +16,61 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/label-now-dark-narrow.svg">
   <source media="(max-width: 600px)" srcset="assets/label-now-light-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/label-now-dark.svg">
-  <img src="assets/label-now-light.svg" width="100%" alt="En ce moment">
+  <img src="assets/label-now-light.svg" width="100%" alt="Now">
 </picture>
 
 <a href="https://alcoria.fr"><picture>
   <source media="(max-width: 600px)" srcset="assets/card-alcoria-narrow.svg">
-  <img src="assets/card-alcoria.svg" width="100%" alt="Alcoria. Je monte Alcoria avec Gabriel Desbouis. On fait entrer l'IA dans les entreprises : un audit avec les équipes, puis les outils sur mesure qui vont avec.">
+  <img src="assets/card-alcoria.svg" width="100%" alt="Alcoria. I'm building Alcoria with Gabriel Desbouis. We bring AI into companies: an audit with the teams, then the custom tools that go with it.">
 </picture></a>
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/label-projects-dark-narrow.svg">
   <source media="(max-width: 600px)" srcset="assets/label-projects-light-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/label-projects-dark.svg">
-  <img src="assets/label-projects-light.svg" width="100%" alt="projets">
+  <img src="assets/label-projects-light.svg" width="100%" alt="projects">
 </picture>
 
 <a href="https://ridemypark.com"><picture>
   <source media="(max-width: 600px)" srcset="assets/card-ride-my-park-narrow.svg">
-  <img src="assets/card-ride-my-park.svg" width="100%" alt="Ride My Park. La carte des spots. 30K skateparks, street spots, pumptracks. En 2026 je l'ai refaite de zéro : React + Go, codée avec l'IA.">
+  <img src="assets/card-ride-my-park.svg" width="100%" alt="Ride My Park. The spot map. 30K skateparks, street spots, pumptracks. Rebuilt from scratch in 2026: React + Go, coded with AI.">
 </picture></a>
 
 <a href="https://ciboulot.tomandrieu.com"><picture>
   <source media="(max-width: 600px)" srcset="assets/card-ciboulot-narrow.svg">
-  <img src="assets/card-ciboulot.svg" width="100%" alt="Ciboulot. Le système derrière Popote, Marmotti et Méli. Ce qu'on dit à Siri, à Claude ou aux apps va dans une seule mémoire, et chaque app en montre un bout.">
+  <img src="assets/card-ciboulot.svg" width="100%" alt="Ciboulot. The system behind Popote, Marmotti and Méli. What we tell Siri, Claude or the apps goes into one shared memory, and each app shows a slice of it.">
 </picture></a>
 
 <a href="https://mylittlegarden.tomandrieu.com"><picture>
   <source media="(max-width: 600px)" srcset="assets/card-my-little-garden-narrow.svg">
-  <img src="assets/card-my-little-garden.svg" width="100%" alt="My Little Garden. Une app iOS de rééducation du périnée, pendant la grossesse et après bébé. 7 minutes par jour, guidées à la voix, dans un jardin peint à l'aquarelle.">
+  <img src="assets/card-my-little-garden.svg" width="100%" alt="My Little Garden. An iOS app for pelvic floor rehab, during pregnancy and after the baby. 7 minutes a day, voice-guided, in a garden painted in watercolour.">
 </picture></a>
 
 <a href="https://v0-animal-crossing-gyroides.vercel.app"><picture>
   <source media="(max-width: 600px)" srcset="assets/card-gyrodex-narrow.svg">
-  <img src="assets/card-gyrodex.svg" width="100%" alt="GyroDex. Un pokédex pour Animal Crossing. Liste et permet de sauvegarder quelles créatures vous avez collectées, avec des amis. Full vibe coding pour m'amuser avec l'IA.">
+  <img src="assets/card-gyrodex.svg" width="100%" alt="GyroDex. A pokedex for Animal Crossing. List and save which creatures you've collected, with friends. Full vibe coding to have fun with AI.">
 </picture></a>
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/label-archives-dark-narrow.svg">
-  <source media="(max-width: 600px)" srcset="assets/label-archives-light-narrow.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/label-archives-dark.svg">
-  <img src="assets/label-archives-light.svg" width="100%" alt="archives">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/label-archive-dark-narrow.svg">
+  <source media="(max-width: 600px)" srcset="assets/label-archive-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/label-archive-dark.svg">
+  <img src="assets/label-archive-light.svg" width="100%" alt="archive">
 </picture>
 
 <a href="https://skoolbook.tomandrieu.com"><picture>
   <source media="(max-width: 600px)" srcset="assets/card-skoolbook-narrow.svg">
-  <img src="assets/card-skoolbook.svg" width="100%" alt="Skoolbook. Une appli que j'ai construite avec ma conjointe instit, pour simplifier la gestion des bibliothèques de classe. Les profs suivent les emprunts, les élèves gèrent leurs livres en autonomie.">
+  <img src="assets/card-skoolbook.svg" width="100%" alt="Skoolbook. An app I built with my partner, a school teacher, to make class libraries easier to run. Teachers track the loans, pupils handle their own books.">
 </picture></a>
 
 <a href="https://teach-tools.tomandrieu.com"><picture>
   <source media="(max-width: 600px)" srcset="assets/card-teach-tools-narrow.svg">
-  <img src="assets/card-teach-tools.svg" width="100%" alt="Teach Tools. Des outils pour les profs. Génère des exercices et des images grâce à l'IA. Simple et pratique pour le quotidien.">
+  <img src="assets/card-teach-tools.svg" width="100%" alt="Teach Tools. Tools for teachers. Generates exercises and images with AI. Simple, made for everyday use.">
 </picture></a>
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/footer-dark-narrow.svg">
   <source media="(max-width: 600px)" srcset="assets/footer-light-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
-  <img src="assets/footer-light.svg" width="100%" alt="Fait avec le cœur.">
+  <img src="assets/footer-light.svg" width="100%" alt="Built with heart.">
 </picture>

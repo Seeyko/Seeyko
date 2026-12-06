@@ -7,6 +7,7 @@ import { ROOT, esc } from './lib/svg.mjs';
 import { hero } from './hero.mjs';
 import { card } from './cards.mjs';
 import { alcoriaCard } from './alcoria.mjs';
+import { rmpCard } from './rmp.mjs';
 import { label, chip, footer } from './extras.mjs';
 
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/config.json'), 'utf8'));
@@ -31,8 +32,9 @@ if (feat) {
   write(`card-${feat.id}-narrow.svg`, alcoriaCard(feat, { narrow: true }));
 }
 for (const p of cfg.projects) {
-  write(`card-${p.id}.svg`, card(p));
-  write(`card-${p.id}-narrow.svg`, card(p, { narrow: true }));
+  const make = p.style === 'rmp' ? rmpCard : card;
+  write(`card-${p.id}.svg`, make(p));
+  write(`card-${p.id}-narrow.svg`, make(p, { narrow: true }));
 }
 
 // ------------------------------------------------------------------ README
@@ -67,7 +69,7 @@ ${cardPic(feat)}
 
 ${live.map(cardPic).join('\n\n')}
 
-${themed('label-archives', labelAlt(cfg.labels.archives))}
+${themed('label-archive', labelAlt(cfg.labels.archive))}
 
 ${old.map(cardPic).join('\n\n')}
 

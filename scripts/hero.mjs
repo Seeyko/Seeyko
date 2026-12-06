@@ -1,12 +1,12 @@
-// Hero: the site's theme switcher, alive. Five scenes, one per theme, each
+// Hero: the site's theme switcher, alive. Four scenes, one per theme, each
 // with its Blip reskin and its own projected 3D object. Scenes swap with
 // Cathode's "channel zap" (squeeze to a line, flash, re-expand).
 import { FONT, esc, r1, blip, sprite, svgDoc, BLINK_CSS } from './lib/svg.mjs';
 import * as T3 from './lib/three.mjs';
 
 const SEG = 4.4; // seconds per theme
-const ORDER = { dark: ['terminal', 'blueprint', 'retro90s', 'fps', 'default'], light: ['default', 'blueprint', 'retro90s', 'fps', 'terminal'] };
-const ALL = ['default', 'terminal', 'blueprint', 'retro90s', 'fps'];
+const ORDER = { dark: ['terminal', 'blueprint', 'retro90s', 'default'], light: ['default', 'blueprint', 'retro90s', 'terminal'] };
+const ALL = ['default', 'terminal', 'blueprint', 'retro90s'];
 
 export function hero(cfg, { variant = 'dark', narrow = false } = {}) {
   const order = ORDER[variant];
@@ -52,7 +52,7 @@ ${rows}
 ${blip('terminal', L.bx, L.by, 4)}
 <rect x="0" y="${H - 26}" width="${W}" height="26" fill="#0d1a0b"/><rect x="0" y="${H - 26}" width="${W}" height="1" fill="#1f521f"/>
 <text x="${L.tx}" y="${H - 9}" font-size="11.5" fill="${dim}">${esc(url('terminal'))}</text>
-${pips('terminal', W - L.tx - 55, H - 17, g, '#1f521f')}
+${pips('terminal', W - L.tx - 43, H - 17, g, '#1f521f')}
 </g>
 <rect width="${W}" height="${H}" fill="url(#scan)"/>`;
   };
@@ -84,7 +84,7 @@ ${rows}
 ${T3.hiddenLine(mesh, K, { dur: 12, stroke: '#fff', width: 1.6, dash: '5 4', hidden: 0.55 })}
 <g stroke="${yel}" stroke-width="1" fill="none"><path class="${draw(0.8, 1.8)}" pathLength="1" d="M${r1(ox + r + 12)} ${r1(oy - r * 0.86)}V${r1(oy + r * 0.86)}"/><path d="M${r1(ox + r + 6)} ${r1(oy - r * 0.86)}h12M${r1(ox + r + 6)} ${r1(oy + r * 0.86)}h12"/></g>
 <text x="${r1(ox + r + 20)}" y="${oy + 4}" font-size="${fs - 1}" fill="${yel}">24</text>
-${L.n ? '' : `<text x="${ox}" y="${r1(oy + r + 22)}" font-size="${fs - 1.5}" fill="${cy}" fill-opacity=".8" text-anchor="middle">BLIP · GRILLE 24×24</text>`}
+${L.n ? '' : `<text x="${ox}" y="${r1(oy + r + 22)}" font-size="${fs - 1.5}" fill="${cy}" fill-opacity=".8" text-anchor="middle">BLIP · 24×24 GRID</text>`}
 ${blip('blueprint', L.bx, L.by, 4)}
 <path d="M${L.bx - 6} ${L.by + 92.5}h108" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/>
 <g><rect x="${W - 12 - (L.n ? 250 : 292)}" y="${H - 12 - 30}" width="${L.n ? 250 : 292}" height="30" fill="#002244" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/>
@@ -108,7 +108,7 @@ ${pips('blueprint', L.tx, H - 32, cy, 'rgba(255,255,255,.5)')}
     const K = T3.keys(mesh, { cx: ccx, cy: ccy, s: L.os * (L.n ? 0.6 : 0.7), D: 3.6, N: 36, rot: T3.tumble(0.4) });
     const cols = ['#ff00ff', '#00ffff', '#ffff00'];
     const fcol = mesh.F.map((f) => cols[f.n.findIndex((c) => Math.abs(c) > 0.9)]);
-    const mtext = specs.map(([k, v]) => `${k.toUpperCase()} : ${v}`).join('  ★  ') + '  ★  ';
+    const mtext = specs.map(([k, v]) => `${k.toUpperCase()}: ${v}`).join('  ★  ') + '  ★  ';
     const mqy = py + ph - (L.n ? 58 : 74);
     const nameY = py + (L.n ? 56 : 78);
     css += `.mq{animation:mq 16s linear infinite}@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-${L.n ? 520 : 560}px)}}.hz{animation:hz 1s linear infinite}@keyframes hz{to{transform:translateX(33.94px)}}.rb{animation:rb 2.4s step-end infinite}@keyframes rb{0%{fill:#ff00ff}25%{fill:#0000ff}50%{fill:#008080}75%{fill:#ff0000}}`;
@@ -124,53 +124,9 @@ ${win(wx, wy, ww, wh, url('retro90s'), `
 <svg x="${px + 10}" y="${mqy + 32}" width="${pw - 20}" height="${L.n ? 14 : 22}" overflow="hidden"><g class="hz"><rect x="-40" width="${pw + 60}" height="24" fill="url(#haz)"/></g></svg>`)}
 ${win(bx3, by3, bw, bh, '3D', `<rect x="${bx3 + 6}" y="${by3 + 28}" width="${bw - 12}" height="${bh - 36}" fill="#000"/>${T3.solid(mesh, K, { dur: 9, stroke: '#000', width: 2, shade: (fi, l) => T3.mix('#000000', fcol[fi], 0.55 + 0.45 * l) })}`)}
 ${bev(-2, H - 30, W + 4, 34)}
-${bev(4, H - 26, 94, 22)}<g transform="translate(10,${H - 22})"><rect width="6" height="6" fill="#ff0000"/><rect x="7" width="6" height="6" fill="#00aa00"/><rect y="7" width="6" height="6" fill="#0000ff"/><rect x="7" y="7" width="6" height="6" fill="#ffd700"/></g><text x="29" y="${H - 11}" font-size="12" font-weight="700">Démarrer</text>
-${bev(W - 96, H - 26, 90, 22, false)}${pips('retro90s', W - 88, H - 19, '#ff00ff', '#404040', 8)}
+${bev(4, H - 26, 72, 22)}<g transform="translate(10,${H - 22})"><rect width="6" height="6" fill="#ff0000"/><rect x="7" width="6" height="6" fill="#00aa00"/><rect y="7" width="6" height="6" fill="#0000ff"/><rect x="7" y="7" width="6" height="6" fill="#ffd700"/></g><text x="29" y="${H - 11}" font-size="12" font-weight="700">Start</text>
+${bev(W - 83, H - 26, 77, 22, false)}${pips('retro90s', W - 68, H - 19, '#ff00ff', '#404040', 8)}
 ${blip('retro90s', L.bx, L.n ? L.by - 4 : L.by + 16, 4)}
-</g>`;
-  };
-
-  // ----------------------------------------------------------------- fps
-  const fps = () => {
-    const cream = '#f4efe5', amber = '#e8a33d', gold = '#ffc965';
-    defs.push(`<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d7fb6"/><stop offset=".6" stop-color="#a6c8f0"/><stop offset="1" stop-color="#efdcb5"/></linearGradient>`,
-      `<linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3c48e"/><stop offset="1" stop-color="#c79a5c"/></linearGradient>`,
-      `<radialGradient id="shd"><stop offset="0" stop-color="#2a1c0e" stop-opacity=".45"/><stop offset="1" stop-color="#2a1c0e" stop-opacity="0"/></radialGradient>`);
-    const hz = Math.round(H * 0.66);
-    const mesh = T3.diamond();
-    const oy = L.n ? L.oy + 14 : L.oy - 22;
-    const os = L.n ? L.os * 0.7 : L.os;
-    const K = T3.keys(mesh, { cx: L.ox, cy: oy, s: os * 0.74, D: 4, N: 24, rot: T3.spinY(0.16, 0) });
-    const pw = L.n ? W - 2 * (L.tx - 14) : 430, pxx = L.tx - 22, pyy = L.n ? 22 : 36, phh = L.n ? 196 : 262;
-    const fs = L.n ? 13 : 15, y0 = L.ty + (L.n ? 62 : 82), lh = L.n ? 21 : 25;
-    const rows = specs.map(([k, v], i) => `<g><rect class="sel sel${i}" x="${pxx}" y="${y0 + i * lh - lh * 0.68}" width="${pw}" height="${lh}" fill="${amber}" fill-opacity=".2"/><rect class="sel sel${i}" x="${pxx}" y="${y0 + i * lh - lh * 0.68}" width="3" height="${lh}" fill="${gold}"/><text x="${L.tx}" y="${y0 + i * lh}" font-size="${fs}" letter-spacing="1.5"><tspan fill="#c8bfae">${esc(k.toUpperCase())}</tspan></text><text x="${pxx + pw - 22}" y="${y0 + i * lh}" font-size="${fs}" letter-spacing="1.5" fill="${cream}" font-weight="700" text-anchor="end">${esc(v)}</text></g>`).join('');
-    css += `.sel{opacity:0;animation:sel 3.3s step-end infinite}.sel1{animation-name:sel1}.sel2{animation-name:sel2}@keyframes sel{0%{opacity:1}33.3%{opacity:0}}@keyframes sel1{0%{opacity:0}33.3%{opacity:1}66.6%{opacity:0}}@keyframes sel2{0%{opacity:0}66.6%{opacity:1}}`;
-    css += `.bob{animation:bob 3.2s ease-in-out infinite}@keyframes bob{0%,100%{transform:translateY(-5px)}50%{transform:translateY(7px)}}.shw{transform-box:fill-box;transform-origin:center;animation:shw 3.2s ease-in-out infinite}@keyframes shw{0%,100%{transform:scale(.8);opacity:.7}50%{transform:scale(1.05);opacity:1}}`;
-    const lock = 'lk' + uid++;
-    css += `.${lock}{transform-box:fill-box;transform-origin:center;animation:${lock} ${TT}s cubic-bezier(.2,.8,.2,1) infinite}@keyframes ${lock}{0%{transform:scale(1.9) rotate(45deg);opacity:0}${pct(0.25)}{transform:scale(1.9) rotate(45deg);opacity:0}${pct(1.1)}{transform:scale(1) rotate(0deg);opacity:1}100%{transform:scale(1) rotate(0deg);opacity:1}}`;
-    const b = os * 0.98, c = 16;
-    const corner = (sx, sy) => `M${L.ox + sx * b} ${oy + sy * (b - c)}V${oy + sy * b}H${L.ox + sx * (b - c)}`;
-    const bld = (x, w, h, f) => `<rect x="${x}" y="${hz - h}" width="${w}" height="${h + 2}" fill="${f}"/>`;
-    return `<rect width="${W}" height="${H}" fill="url(#sky)"/>
-<circle cx="${W * 0.82}" cy="${hz - 150}" r="34" fill="#fff6dc" opacity=".55"/><circle cx="${W * 0.82}" cy="${hz - 150}" r="60" fill="#fff6dc" opacity=".16"/>
-${bld(W * 0.36, 70, 46, '#c9a878')}${bld(W * 0.42, 54, 74, '#b99362')}${bld(W * 0.52, 96, 36, '#cfb083')}${bld(W * 0.88, 80, 58, '#b99362')}${bld(W * 0.94, 70, 88, '#c9a878')}${bld(-10, 90, 62, '#b99362')}
-<path d="M${W * 0.42 + 18} ${hz - 74}a9 9 0 0 1 18 0v20h-18z" fill="#6b4f31"/><rect x="${W * 0.94 + 14}" y="${hz - 70}" width="12" height="16" fill="#6b4f31"/><rect x="${W * 0.88 + 16}" y="${hz - 44}" width="12" height="14" fill="#6b4f31"/>
-<rect y="${hz}" width="${W}" height="${H - hz}" fill="url(#sand)"/>
-<path d="M0 ${hz + 34}Q${W * 0.3} ${hz + 14} ${W * 0.6} ${hz + 40}T${W} ${hz + 30}V${H}H0z" fill="#b98d55" opacity=".35"/>
-<g font-family="${FONT.cond}">
-<rect x="${pxx}" y="${pyy}" width="${pw}" height="${phh}" fill="#11100e" fill-opacity=".84"/><rect x="${pxx}" y="${pyy}" width="${pw}" height="3" fill="${amber}"/>
-<text x="${L.tx}" y="${L.ty - (L.n ? 48 : 62)}" font-size="${L.n ? 12 : 13}" fill="${gold}" letter-spacing="3" font-weight="700">${esc(C.hello)}</text>
-<text x="${L.tx}" y="${L.ty}" font-size="${L.name - 2}" font-weight="700" fill="${cream}" letter-spacing="1">${esc(C.name.toUpperCase())}</text>
-<text x="${L.tx}" y="${L.ty + (L.n ? 24 : 30)}" font-size="${L.n ? 12 : 14}" fill="#c8bfae" letter-spacing="1.6">${esc(C.title.toUpperCase())}</text>
-${rows}
-<ellipse class="shw" cx="${L.ox}" cy="${oy + os * 1.12}" rx="${os * 0.5}" ry="${os * 0.1}" fill="url(#shd)"/>
-<g class="bob">${T3.solid(mesh, K, { dur: 7, stroke: '#2a1c0e', width: 1.4, shade: (fi, l) => T3.mix('#8a4a16', '#ffd98a', Math.pow(l, 0.8)) })}</g>
-<g class="${lock}" fill="none" stroke="${cream}" stroke-width="2"><path d="${corner(-1, -1)}${corner(1, -1)}${corner(1, 1)}${corner(-1, 1)}"/></g>
-<g stroke="#a3d660" stroke-width="2"><path d="M${L.ox - 26} ${oy}h14M${L.ox + 12} ${oy}h14M${L.ox} ${oy - 26}v14M${L.ox} ${oy + 12}v14"/></g>
-${blip('fps', L.n ? L.bx : L.bx + 52, L.by, 4)}
-<rect x="0" y="${H - 28}" width="${W}" height="28" fill="#11100e" fill-opacity=".84"/>
-<text x="${L.tx}" y="${H - 9}" font-size="13.5" fill="#c8bfae" letter-spacing="1.6">${esc(url('fps').toUpperCase())}</text>
-${pips('fps', W - L.tx - 55, H - 18, gold, 'rgba(244,239,229,.5)')}
 </g>`;
   };
 
@@ -197,10 +153,10 @@ ${blip('default', L.bx, L.by, 4)}
 <g transform="translate(${cfx},${cfy}) scale(4)" shape-rendering="crispEdges"><g fill="#8a877f"><path class="stm" d="M3 0h1v1h-1zM5 1h1v1h-1zM3 2h1v1h-1z"/><path class="stm stm2" d="M5 0h1v1h-1zM3 1h1v1h-1zM5 2h1v1h-1z"/></g></g>
 ${sprite('prop-coffee', cfx, cfy, 4)}
 <text x="${L.tx}" y="${H - 22}" font-size="12" fill="#756d64" font-family="${FONT.mono}">${esc(url('default'))}</text>
-${pips('default', W - L.tx - 55, H - 31, teal, '#b5aea5')}`;
+${pips('default', W - L.tx - 43, H - 31, teal, '#b5aea5')}`;
   };
 
-  const make = { terminal, blueprint, retro90s: retro, fps, default: paper };
+  const make = { terminal, blueprint, retro90s: retro, default: paper };
   const cyMid = H / 2;
   css += `.sc{opacity:0;visibility:hidden;transform-origin:${W / 2}px ${cyMid}px;animation:sc ${TT}s linear infinite}` +
     `@keyframes sc{0%{opacity:1;visibility:visible;transform:scaleY(.004)}${pct(0.16)}{transform:scaleY(1)}${pct(SEG - 0.14)}{opacity:1;visibility:visible;transform:scaleY(1)}${pct(SEG - 0.01)}{opacity:1;visibility:visible;transform:scaleY(.004)}${pct(SEG)}{opacity:0;visibility:hidden;transform:scaleY(.004)}100%{opacity:0;visibility:hidden;transform:scaleY(.004)}}` +
