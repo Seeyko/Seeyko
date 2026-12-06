@@ -79,6 +79,8 @@ ${cells}<rect x="16" y="122" width="268" height="14" fill="#fff"/><path d="M16 1
 
   // Relay: one post, approved by a human, fans out to every network.
   relay() {
+    // Relay's logo (assets/favicon.svg in Seeyko/relay): 64x64, grey stem + gradient R.
+    const relayMark = (x, y, size) => `<g transform="translate(${x},${y}) scale(${(size / 64).toFixed(4)})" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="11.6"><path stroke="#8E949E" d="M14.02 9.38V54.62"/><path stroke="url(#rlg)" d="M28.52 9.38L37.80 9.38A12.18 12.18 0 0 1 37.80 33.74L28.52 33.74L49.40 54.62"/></g>`;
     const or = '#ff5a1f', ink = '#1b1a19', key = '#ece9e3';
     const T = 9; // seconds per loop
     const O = [86, 104]; // where the lines leave the post
@@ -115,15 +117,15 @@ ${nodes.map(node).join('')}
 <rect x="14" y="26" width="72" height="78" rx="7" fill="#17171a"/>
 <rect class="rd" x="14.5" y="26.5" width="71" height="77" rx="6.5" fill="none" stroke="#5a5a60" stroke-dasharray="4 3"/>
 <rect class="ra" x="14.5" y="26.5" width="71" height="77" rx="6.5" fill="none" stroke="${or}"/>
-<circle cx="27" cy="39" r="5.5" fill="#3a3a40"/><rect x="36" y="34.5" width="26" height="3.6" rx="1.8" fill="#6a6a70"/><rect x="36" y="40.6" width="16" height="3" rx="1.5" fill="#3f3f45"/>
+${relayMark(21, 33, 12)}<rect x="36" y="34.5" width="26" height="3.6" rx="1.8" fill="#6a6a70"/><rect x="36" y="40.6" width="16" height="3" rx="1.5" fill="#3f3f45"/>
 <rect x="22" y="51" width="56" height="3.4" rx="1.7" fill="#d9d6d0"/><rect x="22" y="57.6" width="50" height="3.4" rx="1.7" fill="#d9d6d0"/><rect x="22" y="64.2" width="33" height="3.4" rx="1.7" fill="#d9d6d0"/>
-<rect x="22" y="73" width="56" height="23" rx="3.5" fill="#26262b"/><path d="M22 96l15 -13 9 8 8 -5 24 10z" fill="#3a3a41"/><circle cx="68" cy="80" r="3" fill="${or}" fill-opacity=".85"/>
+<rect x="22" y="73" width="56" height="23" rx="3.5" fill="#26262b"/>${relayMark(40.5, 74.5, 20)}
 <g class="rk"><circle cx="84" cy="28" r="9" fill="${or}" stroke="#0b0b0c" stroke-width="2"/><path d="M79.8 28.2l3 3 5.4 -6" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g>
 <g class="rd"><rect x="18.5" y="112.5" width="63" height="19" rx="9.5" fill="#101012" stroke="#5a5a60"/><text x="50" y="125.6" font-size="10.5" fill="#d9d6d0" text-anchor="middle" font-weight="600">approve</text></g>
 <g class="ra"><rect x="18.5" y="112.5" width="63" height="19" rx="9.5" fill="${or}" stroke="${or}"/><text x="50" y="125.6" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">approved</text></g>
 </g>
 <g class="mo"><g class="rc"><path d="M0 0v13.5l3.6 -3.3 2.6 5.8 2.4 -1.1 -2.6 -5.7h4.9z" fill="#fff" stroke="#111" stroke-width="1" stroke-linejoin="round"/></g></g>`;
-    const defs = `<radialGradient id="rgl" gradientUnits="userSpaceOnUse" cx="96" cy="112" r="230"><stop offset="0" stop-color="${or}" stop-opacity=".2"/><stop offset=".5" stop-color="${or}" stop-opacity=".05"/><stop offset="1" stop-color="${or}" stop-opacity="0"/></radialGradient><filter id="rbl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>`;
+    const defs = `<linearGradient id="rlg" gradientUnits="userSpaceOnUse" x1="30" y1="6" x2="52" y2="58"><stop offset="0" stop-color="#FF9A1A"/><stop offset=".45" stop-color="#FF5A1F"/><stop offset="1" stop-color="#FF2E3D"/></linearGradient><radialGradient id="rgl" gradientUnits="userSpaceOnUse" cx="96" cy="112" r="230"><stop offset="0" stop-color="${or}" stop-opacity=".2"/><stop offset=".5" stop-color="${or}" stop-opacity=".05"/><stop offset="1" stop-color="${or}" stop-opacity="0"/></radialGradient><filter id="rbl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>`;
     return { css: css + `@media (prefers-reduced-motion:reduce){.rd{display:none}}`, body, defs };
   },
 
