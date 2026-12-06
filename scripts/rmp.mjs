@@ -4,7 +4,8 @@
 // coordinates; the narrow card shows a slice of it above the text.
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, FONT, esc, r1, wrap, lines, blipSkate, dataUri, svgDoc } from './lib/svg.mjs';
+import { ROOT, FONT, esc, r1, wrap, blipSkate, dataUri, svgDoc } from './lib/svg.mjs';
+import { crew } from './lib/build.mjs';
 
 const C = { ink: '#242526', text: '#4d5157', soft: '#7b8087', blue: '#1d7fb3', line: '#d9dde3' };
 const PIN = { park: '#259dd7', street: '#6f8fd6', shop: '#ffb819', event: '#ee6fd8' };
@@ -40,7 +41,7 @@ ${pins.map(([x, y, c], i) => pin(x, y, c, (0.5 + i * 0.42).toFixed(2))).join('')
   return { css, map, over };
 }
 
-export function rmpCard(p, { narrow = false } = {}) {
+export function rmpCard(p, { narrow = false, t0 = 0 } = {}) {
   const W = narrow ? 480 : 900;
   const tx = narrow ? 22 : 34;
   const strip = 176; // narrow only: height of the map above the text
@@ -52,37 +53,45 @@ export function rmpCard(p, { narrow = false } = {}) {
   const s = scene();
 
   // tags, then the link as the app's blue button
-  let x = tx, tags = '';
+  let x = tx;
+  const tagList = [];
   for (const t of p.tags) {
     const w = Math.round(t.length * 6.4 + 24);
-    tags += `<rect x="${x + 0.5}" y="${yTags + 0.5}" width="${w}" height="${th}" rx="${th / 2}" fill="#fff" stroke="${C.line}"/><text x="${x + w / 2}" y="${yTags + 16.5}" font-size="12" font-weight="500" fill="${C.ink}" text-anchor="middle">${esc(t)}</text>`;
+    tagList.push({ x: x + w / 2, y: yTags + th / 2, m: `<rect x="${x + 0.5}" y="${yTags + 0.5}" width="${w}" height="${th}" rx="${th / 2}" fill="#fff" stroke="${C.line}"/><text x="${x + w / 2}" y="${yTags + 16.5}" font-size="12" font-weight="500" fill="${C.ink}" text-anchor="middle">${esc(t)}</text>` });
     x += w + 7;
   }
   const link = host(p.url), lw = Math.round(link.length * 6.9 + 44);
-  tags += `<rect x="${x + 4}" y="${yTags}" width="${lw}" height="${th + 1}" rx="${(th + 1) / 2}" fill="${C.blue}"/><text x="${x + 18}" y="${yTags + 16.5}" font-size="12.5" font-weight="700" fill="#fff">${esc(link)}</text><text class="go" x="${x + lw - 16}" y="${yTags + 16.5}" font-size="13" font-weight="700" fill="#fff">→</text>`;
+  tagList.push({ x: x + 4 + lw / 2, y: yTags + th / 2, m: `<rect x="${x + 4}" y="${yTags}" width="${lw}" height="${th + 1}" rx="${(th + 1) / 2}" fill="${C.blue}"/><text x="${x + 18}" y="${yTags + 16.5}" font-size="12.5" font-weight="700" fill="#fff">${esc(link)}</text><text class="go" x="${x + lw - 16}" y="${yTags + 16.5}" font-size="13" font-weight="700" fill="#fff">→</text>` });
 
+  // the build: sketch, pour the map, drop the pins, type, click
+  const K = crew({ id: 'k', W, H, t0 });
+  const { B } = K;
+  K.sketch(10);
   const lgW = 44, lgH = (lgW * LOGO.h) / LOGO.w;
-  const text = `<text x="${tx}" y="${yType}" font-size="11" font-weight="700" letter-spacing="1.6" fill="${C.blue}">${esc(p.type)}</text>
-${logo(tx, yTitle - lgH + 1.5, lgW, C.ink)}
-<text x="${tx + lgW + 11}" y="${yTitle}" font-size="27" font-weight="800" letter-spacing="-.6" fill="${C.ink}">${esc(p.title)}</text>
-${lines(desc, tx, yDesc, lh, `font-size="13.5" fill="${C.text}"`)}
-${tags}`;
+  const typeEl = B.type(K.IB, `<text x="${tx}" y="${yType}" font-size="11" font-weight="700" letter-spacing="1.6" fill="${C.blue}">${esc(p.type)}</text>`, [tx - 2, yType - 12, p.type.length * 9 + 12, 17], t0 + 0.9, 0.16);
+  const nameEl = B.type(K.IB, `${logo(tx, yTitle - lgH + 1.5, lgW, C.ink)}
+<text x="${tx + lgW + 11}" y="${yTitle}" font-size="27" font-weight="800" letter-spacing="-.6" fill="${C.ink}">${esc(p.title)}</text>`, [tx - 4, yTitle - 28, lgW + 20 + p.title.length * 16.5, 38], t0 + 1.12, 0.3);
+  const descEl = B.typeLines(K.IB, desc.map((l, i) => `<text x="${tx}" y="${yDesc + i * lh}" font-size="13.5" fill="${C.text}">${esc(l)}</text>`), desc.map((l, i) => [tx - 2, yDesc + i * lh - 14, l.length * 6.9 + 14, lh + 1]), t0 + 1.48, 0.24);
+  const text = `${typeEl}${nameEl}${descEl}${K.tags(tagList, 1.48 + desc.length * 0.24 + 0.05, 0.09)}`;
+  K.AR.go(t0 + 1.0, narrow ? W * 0.62 : 640, narrow ? 90 : 108).wait(t0 + 1.4);
+  const live = B.fade(s.over, t0 + 1.05, 0.35);
 
   const css = s.css + `.go{animation:go 2.4s cubic-bezier(.32,.72,0,1) infinite}@keyframes go{0%,55%,100%{transform:translateX(0)}75%{transform:translateX(4px)}}`;
   let defs = `<clipPath id="rc"><rect width="${W}" height="${H}" rx="10"/></clipPath><path id="rl" d="${LOGO.d}"/><linearGradient id="rr" gradientUnits="userSpaceOnUse" x1="470" x2="570"><stop offset="0" stop-color="${C.blue}" stop-opacity="0"/><stop offset="1" stop-color="${C.blue}"/></linearGradient>`;
   let body;
   if (narrow) {
     defs += `<linearGradient id="rf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>`;
-    body = `<rect width="${W}" height="${H}" fill="#fff"/><svg width="${W}" height="${strip}" viewBox="410 8 ${W} ${strip}" overflow="hidden">${s.map}${s.over}</svg>
-<rect y="${strip - 34}" width="${W}" height="34" fill="url(#rf)"/>
+    body = K.ground(`<rect width="${W}" height="${H}" fill="#fff"/><svg width="${W}" height="${strip}" viewBox="410 8 ${W} ${strip}" overflow="hidden">${s.map}</svg>`, W * 0.3, 90) + `<svg width="${W}" height="${strip}" viewBox="410 8 ${W} ${strip}" overflow="hidden">${live}</svg>
+` + B.fade(`<rect y="${strip - 34}" width="${W}" height="34" fill="url(#rf)"/>`, t0 + 0.6, 0.3) + `
 ${text}`;
   } else {
     defs += `<linearGradient id="rf"><stop offset="0" stop-color="#fff" stop-opacity=".86"/><stop offset=".45" stop-color="#fff" stop-opacity=".82"/><stop offset=".62" stop-color="#fff" stop-opacity=".5"/><stop offset=".76" stop-color="#fff" stop-opacity="0"/></linearGradient>`;
-    body = `<rect width="${W}" height="${H}" fill="#f4f4f6"/>${s.map}
-<rect width="${W}" height="${H}" fill="url(#rf)"/>
-${s.over}
+    body = K.ground(`<rect width="${W}" height="${H}" fill="#f4f4f6"/>${s.map}
+<rect width="${W}" height="${H}" fill="url(#rf)"/><rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="9.5" fill="none" stroke="${C.line}"/>`, tx + 170, H * 0.55) + `
+${live}
 ${text}`;
   }
-  return svgDoc({ w: W, h: H, label: `${p.title}. ${p.text}`, css, defs, body: `<g clip-path="url(#rc)">${body}</g>
-<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="9.5" fill="none" stroke="${C.line}"/>`, font: FONT.sans });
+  const fin = K.done();
+  return svgDoc({ w: W, h: H, label: `${p.title}. ${p.text}`, css: css + fin.css, defs: defs + fin.defs, body: `<g clip-path="url(#rc)">${body}</g>
+${narrow ? B.fade(`<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="9.5" fill="none" stroke="${C.line}"/>`, t0 + 0.7, 0.3) : ''}${fin.over}`, font: FONT.sans });
 }

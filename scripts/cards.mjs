@@ -1,7 +1,8 @@
 // Project cards. One theme of the site per card, one small animated scene
 // ("vignette") per project. Vignettes are drawn on a 300x140 canvas and may
 // bleed sideways (the narrow layout shows a wider slice of them).
-import { FONT, esc, r1, wrap, lines, svgDoc, BLINK_CSS } from './lib/svg.mjs';
+import { FONT, esc, r1, wrap, svgDoc, cathode, SNOW_CSS, BLINK_CSS } from './lib/svg.mjs';
+import { crew } from './lib/build.mjs';
 
 const host = (u) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
 const BLEED = `x="-90" y="0" width="480" height="140"`;
@@ -81,18 +82,19 @@ ${cells}<rect x="16" y="122" width="268" height="14" fill="#fff"/><path d="M16 1
     const pal = ['#b95c3a', '#3d7a73', '#a8822a', '#2c2825', '#d9a48f', '#5a9d95', '#e3c98a', '#8c4329'];
     let seed = 5;
     const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const shelf = (y0, out, x0) => {
+    const shelf = (y0, out, x0, gap) => {
       let x = x0, s = '', i = 0;
       while (x < 380) {
         const w = 9 + Math.floor(rnd() * 9), h = 34 + Math.floor(rnd() * 16), c = pal[Math.floor(rnd() * pal.length)];
         const bk = `<rect x="${x}" y="${y0 - h}" width="${w}" height="${h}" rx="1.2" fill="${c}"/><rect x="${x + 2}" y="${y0 - h + 6}" width="${w - 4}" height="2" fill="#fbfaf6" fill-opacity=".7"/><rect x="${x + 2}" y="${y0 - 10}" width="${w - 4}" height="1.4" fill="#fbfaf6" fill-opacity=".5"/>`;
         s += out.includes(i) ? `<g class="bo bo${out.indexOf(i)}">${bk}</g>` : bk;
         x += w + (rnd() < 0.12 ? 10 : 1.5); i++;
+        if (gap && x > gap[0] && x < gap[0] + 20) x = gap[1];
       }
       return s + `<rect x="-90" y="${y0}" width="480" height="4" fill="#2c2825"/>`;
     };
-    const css = `.bo{animation:bo 6s cubic-bezier(.5,0,.3,1) infinite}.bo1{animation-delay:-3s}.bo2{animation-delay:-1.4s}.bo3{animation-delay:-4.5s}@keyframes bo{0%,8%{transform:translateY(0)}20%,58%{transform:translateY(-70px)}72%,100%{transform:translateY(0)}}`;
-    const body = `<rect ${BLEED} fill="#f3f1ed"/>${shelf(64, [9, 21], -86)}${shelf(132, [5, 15], -80)}`;
+    const css = SNOW_CSS + `.bo{animation:bo 6s cubic-bezier(.5,0,.3,1) infinite}.bo1{animation-delay:-3s}.bo2{animation-delay:-1.4s}.bo3{animation-delay:-4.5s}@keyframes bo{0%,8%{transform:translateY(0)}20%,58%{transform:translateY(-70px)}72%,100%{transform:translateY(0)}}`;
+    const body = `<rect ${BLEED} fill="#f3f1ed"/>${shelf(64, [9, 21], -86)}${shelf(132, [5, 15], -80, [186, 228])}${cathode(183, 88, 2, { snow: true })}`;
     return { css, body };
   },
 
@@ -122,7 +124,7 @@ const S = {
   retro90s: { font: FONT.win, cw: 6.9, fs: 13, bg: '#c0c0c0', border: '#404040', type: '#ffffff', title: '#000080', desc: '#000000', url: '#0000ff', tagStroke: '#000', tagText: '#000', tagFill: '#c0c0c0', win: true },
 };
 
-export function card(p, { narrow = false } = {}) {
+export function card(p, { narrow = false, t0 = 0 } = {}) {
   const st = S[p.style];
   const W = narrow ? 480 : 900;
   const tx = narrow ? 22 : 34;
@@ -148,30 +150,47 @@ export function card(p, { narrow = false } = {}) {
       [0, 1, 2].map((i) => `<rect x="${W - 25 - i * 19}" y="8" width="16" height="16" fill="#c0c0c0"/><path d="M${W - 25 - i * 19} 24V8h16" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M${W - 9 - i * 19} 8v16h-16" fill="none" stroke="#404040" stroke-width="1.5"/><text x="${W - 17 - i * 19}" y="20.5" font-size="11" font-weight="700" text-anchor="middle">${['×', '□', '_'][i]}</text>`).join('');
   }
   // tags
-  let x = tx, tags = '';
+  let x = tx;
+  const tagList = [];
   for (const t of p.tags) {
     const w = Math.round(t.length * (st.cw - 1) + 18);
-    if (st.win) tags += `<rect x="${x}" y="${yTags}" width="${w}" height="20" fill="#c0c0c0"/><path d="M${x} ${yTags + 20}V${yTags}h${w}" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M${x + w} ${yTags}v20h-${w}" fill="none" stroke="#404040" stroke-width="1.6"/>`;
-    else tags += `<rect x="${x + 0.5}" y="${yTags + 0.5}" width="${w}" height="20" rx="${st.round ? 10 : 0}" fill="${st.tagFill}" stroke="${st.tagStroke}"/>`;
-    tags += `<text x="${x + w / 2}" y="${yTags + 14.5}" font-size="11" fill="${st.tagText}" text-anchor="middle">${esc(t)}</text>`;
+    let m;
+    if (st.win) m = `<rect x="${x}" y="${yTags}" width="${w}" height="20" fill="#c0c0c0"/><path d="M${x} ${yTags + 20}V${yTags}h${w}" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M${x + w} ${yTags}v20h-${w}" fill="none" stroke="#404040" stroke-width="1.6"/>`;
+    else m = `<rect x="${x + 0.5}" y="${yTags + 0.5}" width="${w}" height="20" rx="${st.round ? 10 : 0}" fill="${st.tagFill}" stroke="${st.tagStroke}"/>`;
+    m += `<text x="${x + w / 2}" y="${yTags + 14.5}" font-size="11" fill="${st.tagText}" text-anchor="middle">${esc(t)}</text>`;
+    tagList.push({ m, x: x + w / 2, y: yTags + 10 });
     x += w + 7;
   }
   const typeTxt = p.type + (p.archived ? ' · ARCHIVED' : '');
   const urlX = narrow ? W - tx : tx + textW;
   const head = st.win
-    ? `<text x="12" y="20.5" font-size="12" font-weight="700" fill="#fff">${esc(host(p.url))}</text><text x="${tx}" y="${yType}" font-size="11" fill="#404040" letter-spacing="1">${esc(typeTxt)}</text>`
+    ? `<text x="${tx}" y="${yType}" font-size="11" fill="#404040" letter-spacing="1">${esc(typeTxt)}</text>`
     : `<text x="${tx}" y="${yType}" font-size="11" fill="${st.type}" letter-spacing="${st.font === FONT.mono ? 1.2 : 1.8}" font-weight="600">${esc(typeTxt)}</text><text x="${urlX}" y="${yType}" font-size="11.5" fill="${st.url}" text-anchor="end">${esc(host(p.url))} ↗</text>`;
   const titleEl = st.win
     ? `<text x="${tx}" y="${yTitle}" font-family="${FONT.page}" font-size="29" font-weight="700" fill="#000080">${esc(p.title)}</text>`
     : `<text x="${tx}" y="${yTitle}" font-size="25" font-weight="700" fill="${st.title}" ${st.titleExtra || ''}${p.style === 'terminal' ? ' filter="url(#tglow)"' : ''}>${esc(p.style === 'blueprint' ? p.title.toUpperCase() : p.style === 'terminal' ? '> ' + p.title : p.title)}</text>`;
   if (p.style === 'terminal') defs += `<filter id="tglow" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><pattern id="cscan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" opacity=".34"/></pattern>`;
-  const body = `<g clip-path="url(#card)">${bg}
-<g clip-path="url(#vg)"><svg x="${vx}" y="${vy}" width="${vw}" height="140" viewBox="${r1((300 - vw) / 2)} 0 ${vw} 140" overflow="hidden">${v.body}</svg></g>
-<rect x="${vx + 0.5}" y="${vy + 0.5}" width="${vw - 1}" height="139" rx="${st.win ? 0 : 5}" fill="none" stroke="${st.win ? '#404040' : st.border}"/>
-${head}${titleEl}
-${lines(desc, tx, yDesc, lh, `font-size="${st.fs}" fill="${st.desc}"`)}
+  // the build: sketch, pour, select the picture, type, click the tags
+  const K = crew({ id: 'k', W, H, t0 });
+  const { B } = K;
+  K.sketch(st.round || 8);
+  const border = st.win ? '' : `<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="${(st.round || 8) - 0.5}" fill="none" stroke="${st.border}"/>`;
+  const ground = K.ground(bg + (st.win ? `<text x="12" y="20.5" font-size="12" font-weight="700" fill="#fff">${esc(host(p.url))}</text>` : '') + border, narrow ? W * 0.3 : tx + 150, narrow ? top + 60 : H * 0.6);
+  const pic = B.select(K.AR, `<g clip-path="url(#vg)"><svg x="${vx}" y="${vy}" width="${vw}" height="140" viewBox="${r1((300 - vw) / 2)} 0 ${vw} 140" overflow="hidden">${v.body}</svg></g>
+<rect x="${vx + 0.5}" y="${vy + 0.5}" width="${vw - 1}" height="139" rx="${st.win ? 0 : 5}" fill="none" stroke="${st.win ? '#404040' : st.border}"/>`, [vx - 1, vy - 1, vw + 2, 142], t0 + 0.8, 0.6, st.title);
+  const headEl = B.type(K.IB, head, [tx - 2, yType - 13, (narrow ? W - 2 * tx : textW) + 6, 18], t0 + 0.9, 0.2);
+  const titleBox = [tx - 6, yTitle - 28, Math.min(textW, p.title.length * (st.font === FONT.mono ? 17.5 : 15.5) + 44), 40];
+  const titleB = B.type(K.IB, titleEl, titleBox, t0 + 1.16, 0.26);
+  const descEl = B.typeLines(K.IB, desc.map((l, i) => `<text x="${tx}" y="${yDesc + i * lh}" font-size="${st.fs}" fill="${st.desc}">${esc(l)}</text>`), desc.map((l, i) => [tx - 2, yDesc + i * lh - 14, Math.min(textW + 8, l.length * st.cw + 14), lh + 1]), t0 + 1.5, 0.24);
+  const tags = K.tags(tagList, 1.5 + desc.length * 0.24 + 0.05);
+  const fin = K.done();
+  css += fin.css; defs += fin.defs;
+  const body = `<g clip-path="url(#card)">${ground}
+${pic}
+${headEl}${titleB}
+${descEl}
 ${tags}
-${st.scan ? `<rect width="${W}" height="${H}" fill="url(#cscan)"/>` : ''}</g>
-${st.win ? '' : `<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="${(st.round || 8) - 0.5}" fill="none" stroke="${st.border}"/>`}`;
+${st.scan ? B.fade(`<rect width="${W}" height="${H}" fill="url(#cscan)"/>`, t0 + 0.7, 0.3) : ''}</g>
+${fin.over}`;
   return svgDoc({ w: W, h: H, label: `${p.title}. ${p.text}`, css, defs, body, font: st.font });
 }

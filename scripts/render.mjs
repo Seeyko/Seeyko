@@ -9,6 +9,7 @@ import { card } from './cards.mjs';
 import { alcoriaCard } from './alcoria.mjs';
 import { rmpCard } from './rmp.mjs';
 import { label, chip, footer } from './extras.mjs';
+import { PLAN } from './lib/build.mjs';
 
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/config.json'), 'utf8'));
 const out = path.join(ROOT, 'assets');
@@ -21,20 +22,20 @@ for (const variant of ['dark', 'light']) {
   for (const narrow of [false, true]) {
     const sfx = `${variant}${narrow ? '-narrow' : ''}`;
     write(`hero-${sfx}.svg`, hero(cfg, { variant, narrow }));
-    write(`footer-${sfx}.svg`, footer(cfg, { variant, narrow }));
-    for (const [id, text] of Object.entries(cfg.labels)) write(`label-${id}-${sfx}.svg`, label(text, { variant, narrow }));
+    write(`footer-${sfx}.svg`, footer(cfg, { variant, narrow, t0: PLAN.start.footer }));
+    for (const [id, text] of Object.entries(cfg.labels)) write(`label-${id}-${sfx}.svg`, label(text, { variant, narrow, t0: PLAN.start[`label-${id}`] }));
   }
-  for (const l of cfg.links) write(`chip-${l.id}-${variant}.svg`, chip(l.label, { variant }));
+  cfg.links.forEach((l, i) => write(`chip-${l.id}-${variant}.svg`, chip(l.label, { variant, t0: PLAN.start.chips + i * 0.16 })));
 }
 const feat = cfg.featured;
 if (feat) {
-  write(`card-${feat.id}.svg`, alcoriaCard(feat));
-  write(`card-${feat.id}-narrow.svg`, alcoriaCard(feat, { narrow: true }));
+  write(`card-${feat.id}.svg`, alcoriaCard(feat, { t0: PLAN.start[`card-${feat.id}`] }));
+  write(`card-${feat.id}-narrow.svg`, alcoriaCard(feat, { narrow: true, t0: PLAN.start[`card-${feat.id}`] }));
 }
 for (const p of cfg.projects) {
   const make = p.style === 'rmp' ? rmpCard : card;
-  write(`card-${p.id}.svg`, make(p));
-  write(`card-${p.id}-narrow.svg`, make(p, { narrow: true }));
+  write(`card-${p.id}.svg`, make(p, { t0: PLAN.start[`card-${p.id}`] }));
+  write(`card-${p.id}-narrow.svg`, make(p, { narrow: true, t0: PLAN.start[`card-${p.id}`] }));
 }
 
 // ------------------------------------------------------------------ README

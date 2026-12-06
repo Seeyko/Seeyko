@@ -121,3 +121,24 @@ export const BASE_CSS = `.st{display:none}`;
 export function svgDoc({ w, h, label, css = '', defs = '', body, font = FONT.sans }) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}" font-family="${font}"><title>${esc(label)}</title><style>${BASE_CSS}${css}${REDUCED}</style><defs>${defs}</defs>${body}</svg>\n`;
 }
+
+// ---------------------------------------------------------------- Cathode
+export const FACE = { default: '#7fd8cc', terminal: '#33ff00', blueprint: '#00ffff', retro90s: '#ff00ff' };
+const FACE_PX = 'M8 10h1v2h-1zM13 10h1v2h-1zM8 13h1v1h-1zM13 13h1v1h-1zM9 14h4v1h-4z';
+const SNOW = ['M7 9h1v1h-1zM10 9h2v1h-2zM13 10h1v1h-1zM8 11h2v1h-2zM12 12h2v1h-2zM7 13h1v1h-1zM10 13h1v1h-1zM9 14h1v1h-1zM13 14h1v1h-1zM11 11h1v1h-1z',
+  'M8 9h2v1h-2zM13 9h1v1h-1zM7 10h1v1h-1zM11 10h1v1h-1zM10 12h2v1h-2zM14 11h1v1h-1zM8 13h1v1h-1zM12 13h2v1h-2zM7 14h1v1h-1zM10 14h1v1h-1z'];
+/**
+ * Cathode, the CRT on legs (24x24 grid, feet end on row 22). His screen-face
+ * takes the theme colour. `face` is a colour, or a class that animates `fill`.
+ * `screen`: class put on the screen group (for the channel zap), `snow`: idle static.
+ */
+export function cathode(x, y, scale, { face = FACE.default, faceClass = '', screen = '', snow = false, flip = false } = {}) {
+  const g = grid('cathode');
+  const body = new Map(g.px);
+  for (const [k, c] of body) if (c === '#33ff00') body.set(k, k.split(',')[1] % 2 ? '#181815' : '#0d0d0c');
+  const t = flip ? `translate(${x + 24 * scale},${y}) scale(${-scale},${scale})` : `translate(${x},${y}) scale(${scale})`;
+  const sn = snow ? `<g class="snw"><rect x="7" y="9" width="8" height="6" fill="#181815"/><path fill="#e8e8e8" d="${SNOW[0]}"/><path class="snw2" fill="#9a9a9a" d="${SNOW[1]}"/></g>` : '';
+  return `<g transform="${t}" shape-rendering="crispEdges">${pxPaths(body)}<g${screen ? ` class="${screen}"` : ''} style="transform-origin:11px 12px"><g${faceClass ? ` class="${faceClass}"` : ''} fill="${face}"><rect x="7" y="9" width="8" height="6" fill-opacity=".2"/><path d="${FACE_PX}"/></g>${sn}<rect class="zfl" x="7" y="9" width="8" height="6" fill="#fff" opacity="0"/></g></g>`;
+}
+/** Idle static on Cathode's screen: 3 % of a 9 s cycle. */
+export const SNOW_CSS = `.snw{opacity:0;animation:snw 9s step-end infinite}@keyframes snw{0%{opacity:0}95%{opacity:1}98%{opacity:0}}.snw2{animation:snw2 .12s step-end infinite}@keyframes snw2{0%{opacity:1}50%{opacity:0}}`;
