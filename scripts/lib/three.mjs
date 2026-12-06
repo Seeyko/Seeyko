@@ -53,13 +53,6 @@ export function convex(V) {
   return { V, F, E: [...E.values()] };
 }
 
-export function icosahedron() {
-  const p = (1 + Math.sqrt(5)) / 2;
-  const V = [];
-  for (const s1 of [-1, 1]) for (const s2 of [-1, 1]) { V.push([0, s1, s2 * p], [s1, s2 * p, 0], [s1 * p, 0, s2]); }
-  const l = Math.hypot(1, p);
-  return convex(V.map((v) => v.map((x) => x / l)));
-}
 export function cube() {
   const V = [];
   for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) V.push([x * 0.6, y * 0.6, z * 0.6]);

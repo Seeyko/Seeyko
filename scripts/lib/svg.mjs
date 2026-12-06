@@ -95,7 +95,7 @@ export function blipSkate(x, y, scale) {
   return `<g transform="translate(${x},${y}) scale(${scale})"><g transform="rotate(-6 48 70)"><g transform="translate(16,4) scale(2.7)" shape-rendering="crispEdges">${pxPaths(g.px)}</g><path d="M14 68 Q20 78 30 78 L66 78 Q76 78 82 68" stroke="#ffb000" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="34" cy="89" r="6" fill="#ff3333"/><circle cx="62" cy="89" r="6" fill="#ff3333"/></g></g>`;
 }
 
-/** Any other pixel sprite (cathode, coffee). */
+/** Any other pixel sprite of brand/. */
 export function sprite(name, x, y, scale) {
   const g = grid(name);
   return `<g transform="translate(${x},${y}) scale(${scale})" shape-rendering="crispEdges">${pxPaths(g.px)}</g>`;
