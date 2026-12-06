@@ -8,6 +8,7 @@ import { hero } from './hero.mjs';
 import { card } from './cards.mjs';
 import { alcoriaCard } from './alcoria.mjs';
 import { rmpCard } from './rmp.mjs';
+import { appsCard } from './apps.mjs';
 import { label, chip, footer } from './extras.mjs';
 import { PLAN } from './lib/build.mjs';
 
@@ -33,7 +34,7 @@ if (feat) {
   write(`card-${feat.id}-narrow.svg`, alcoriaCard(feat, { narrow: true, t0: PLAN.start[`card-${feat.id}`] }));
 }
 for (const p of cfg.projects) {
-  const make = p.style === 'rmp' ? rmpCard : card;
+  const make = p.style === 'rmp' ? rmpCard : p.style === 'apps' ? appsCard : card;
   write(`card-${p.id}.svg`, make(p, { t0: PLAN.start[`card-${p.id}`] }));
   write(`card-${p.id}-narrow.svg`, make(p, { narrow: true, t0: PLAN.start[`card-${p.id}`] }));
 }

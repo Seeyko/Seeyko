@@ -38,7 +38,7 @@
     },
     {
       "id": "ciboulot",
-      "style": "blueprint",
+      "style": "apps",
       "title": "Ciboulot",
       "type": "AI SYSTEM",
       "url": "https://ciboulot.tomandrieu.com",
@@ -47,7 +47,7 @@
     },
     {
       "id": "my-little-garden",
-      "style": "default",
+      "style": "apps",
       "title": "My Little Garden",
       "type": "iOS APP",
       "url": "https://mylittlegarden.tomandrieu.com",
