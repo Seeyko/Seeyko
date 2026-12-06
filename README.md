@@ -15,7 +15,7 @@
 
 <a href="https://ridemypark.com"><picture><source media="(max-width: 600px)" srcset="assets/card-ride-my-park-narrow.svg"><img src="assets/card-ride-my-park.svg" width="100%" alt="Ride My Park. The spot map. 30K skateparks, street spots, pumptracks. Rebuilt from scratch in 2026: React + Go, coded with AI."></picture></a>
 
-<a href="https://ciboulot.tomandrieu.com"><picture><source media="(max-width: 600px)" srcset="assets/card-ciboulot-narrow.svg"><img src="assets/card-ciboulot.svg" width="100%" alt="Ciboulot. The system behind Popote, Marmotti and Méli. What we tell Siri, Claude or the apps goes into one shared memory, and each app shows a slice of it."></picture></a>
+<a href="https://ciboulot.tomandrieu.com"><picture><source media="(max-width: 600px)" srcset="assets/card-ciboulot-narrow.svg"><img src="assets/card-ciboulot.svg" width="100%" alt="Ciboulot. The system behind Popote, Marmotti and Méli. What we tell Siri, Claude or the apps goes into one shared memory, and each app shows a slice of it. You just talk: it fills the shopping list or records a recipe."></picture></a>
 
 <a href="https://mylittlegarden.tomandrieu.com"><picture><source media="(max-width: 600px)" srcset="assets/card-my-little-garden-narrow.svg"><img src="assets/card-my-little-garden.svg" width="100%" alt="My Little Garden. An iOS app for pelvic floor rehab, during pregnancy and after the baby. 7 minutes a day, voice-guided, in a garden painted in watercolour."></picture></a>
 
