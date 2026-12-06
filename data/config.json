@@ -1,0 +1,149 @@
+{
+  "me": {
+    "name": "Tom Andrieu",
+    "github": "Seeyko",
+    "hello": "SALUT",
+    "title": "Cofondateur d'Alcoria · Product Builder",
+    "site": "tomandrieu.com",
+    "specs": [
+      [
+        "localisation",
+        "FRANCE"
+      ],
+      [
+        "expérience",
+        "8+ ANS"
+      ],
+      [
+        "statut",
+        "ALCORIA"
+      ]
+    ]
+  },
+  "labels": {
+    "now": {
+      "dir": "en-ce-moment",
+      "title": "En ce moment"
+    },
+    "projects": "projets",
+    "archives": "archives"
+  },
+  "featured": {
+    "id": "alcoria",
+    "style": "alcoria",
+    "title": "Alcoria",
+    "type": "NOUVELLE SOCIÉTÉ",
+    "url": "https://alcoria.fr",
+    "lead": "Je monte Alcoria avec Gabriel Desbouis.",
+    "text": "On fait entrer l'IA dans les entreprises : un audit avec les équipes, puis les outils sur mesure qui vont avec.",
+    "tags": [
+      "Audit",
+      "Outils sur mesure",
+      "Agents IA",
+      "Formation"
+    ]
+  },
+  "projects": [
+    {
+      "id": "ride-my-park",
+      "style": "terminal",
+      "title": "Ride My Park",
+      "type": "FONDATEUR · APP WEB",
+      "url": "https://ridemypark.com",
+      "text": "La carte des spots. 30K skateparks, street spots, pumptracks. En 2026 je l'ai refaite de zéro : React + Go, codée avec l'IA.",
+      "tags": [
+        "React",
+        "Go",
+        "IA",
+        "Cartes"
+      ]
+    },
+    {
+      "id": "ciboulot",
+      "style": "blueprint",
+      "title": "Ciboulot",
+      "type": "SYSTÈME IA",
+      "url": "https://ciboulot.tomandrieu.com",
+      "text": "Le système derrière Popote, Marmotti et Méli. Ce qu'on dit à Siri, à Claude ou aux apps va dans une seule mémoire, et chaque app en montre un bout.",
+      "tags": [
+        "IA",
+        "SwiftUI",
+        "Bun",
+        "MCP"
+      ]
+    },
+    {
+      "id": "my-little-garden",
+      "style": "default",
+      "title": "My Little Garden",
+      "type": "APP iOS",
+      "url": "https://mylittlegarden.tomandrieu.com",
+      "text": "Une app iOS de rééducation du périnée, pendant la grossesse et après bébé. 7 minutes par jour, guidées à la voix, dans un jardin peint à l'aquarelle.",
+      "tags": [
+        "SwiftUI",
+        "iOS",
+        "Santé",
+        "Aquarelle"
+      ]
+    },
+    {
+      "id": "gyrodex",
+      "style": "retro90s",
+      "title": "GyroDex",
+      "type": "APP WEB",
+      "url": "https://v0-animal-crossing-gyroides.vercel.app",
+      "text": "Un pokédex pour Animal Crossing. Liste et permet de sauvegarder quelles créatures vous avez collectées, avec des amis. Full vibe coding pour m'amuser avec l'IA.",
+      "tags": [
+        "Next.js",
+        "Vercel",
+        "Gaming"
+      ]
+    },
+    {
+      "id": "skoolbook",
+      "style": "paper-clay",
+      "archived": true,
+      "title": "Skoolbook",
+      "type": "APPLICATION WEB",
+      "url": "https://skoolbook.tomandrieu.com",
+      "text": "Une appli que j'ai construite avec ma conjointe instit, pour simplifier la gestion des bibliothèques de classe. Les profs suivent les emprunts, les élèves gèrent leurs livres en autonomie.",
+      "tags": [
+        "Voxel",
+        "Wordpress",
+        "Education"
+      ]
+    },
+    {
+      "id": "teach-tools",
+      "style": "fps",
+      "archived": true,
+      "title": "Teach Tools",
+      "type": "OUTIL IA",
+      "url": "https://teach-tools.tomandrieu.com",
+      "text": "Des outils pour les profs. Génère des exercices et des images grâce à l'IA. Simple et pratique pour le quotidien.",
+      "tags": [
+        "IA/ML",
+        "Next.js",
+        "Education"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "site",
+      "label": "tomandrieu.com",
+      "url": "https://tomandrieu.com"
+    },
+    {
+      "id": "alcoria",
+      "label": "alcoria.fr",
+      "url": "https://alcoria.fr"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/andrieu-tom"
+    }
+  ],
+  "footer": "Fait avec le cœur."
+}
