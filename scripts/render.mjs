@@ -41,16 +41,18 @@ for (const p of cfg.projects) {
 // ------------------------------------------------------------------ README
 const NARROW = '(max-width: 600px)';
 /** Themed image: dark/light by colour scheme, narrow build on small screens. */
-const themed = (base, alt) => `<picture>
+// One line on purpose: GitHub wraps a multi-line <picture> in its own link to the .svg.
+const oneLine = (h) => h.replace(/\n\s*/g, '');
+const themed = (base, alt) => oneLine(`<picture>
   <source media="${NARROW} and (prefers-color-scheme: dark)" srcset="assets/${base}-dark-narrow.svg">
   <source media="${NARROW}" srcset="assets/${base}-light-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/${base}-dark.svg">
   <img src="assets/${base}-light.svg" width="100%" alt="${esc(alt)}">
-</picture>`;
-const cardPic = (p) => `<a href="${p.url}"><picture>
+</picture>`);
+const cardPic = (p) => oneLine(`<a href="${p.url}"><picture>
   <source media="${NARROW}" srcset="assets/card-${p.id}-narrow.svg">
   <img src="assets/card-${p.id}.svg" width="100%" alt="${esc(`${p.title}. ${p.lead ? p.lead + ' ' : ''}${p.text}`)}">
-</picture></a>`;
+</picture></a>`);
 const chipPic = (l) => `<a href="${l.url}"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chip-${l.id}-dark.svg"><img src="assets/chip-${l.id}-light.svg" height="34" alt="${esc(l.label)}"></picture></a>`;
 
 const labelAlt = (l) => (typeof l === 'string' ? l : l.title);

@@ -64,6 +64,15 @@
       "tags": ["Next.js", "Vercel", "Gaming"]
     },
     {
+      "id": "relay",
+      "style": "relay",
+      "title": "Relay",
+      "type": "OPEN SOURCE · GO",
+      "url": "https://github.com/Seeyko/relay",
+      "text": "A headless social media scheduler your AI agent drives through MCP. Write a post once, Relay publishes it on time to every network. One Go binary, one SQLite file.",
+      "tags": ["Go", "MCP", "SQLite", "MIT"]
+    },
+    {
       "id": "skoolbook",
       "style": "paper-clay",
       "archived": true,
