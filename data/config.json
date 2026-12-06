@@ -42,7 +42,7 @@
       "title": "Ciboulot",
       "type": "AI SYSTEM",
       "url": "https://ciboulot.tomandrieu.com",
-      "text": "The system behind Popote, Marmotti and Méli. What we tell Siri, Claude or the apps goes into one shared memory, and each app shows a slice of it.",
+      "text": "The system behind Popote, Marmotti and Méli. What we tell Siri, Claude or the apps goes into one shared memory, and each app shows a slice of it. You just talk: it fills the shopping list or records a recipe.",
       "tags": ["AI", "SwiftUI", "Bun", "MCP"]
     },
     {

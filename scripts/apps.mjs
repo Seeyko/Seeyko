@@ -1,5 +1,5 @@
 // Cards in the look of the apps themselves. Ciboulot: slices of real phones
-// (Popote listening to a recipe, Marmotti on a call), on the card's own paper.
+// (Marmotti listening, then on a call), on the card's own paper.
 // My Little Garden: a Moonjar picture of the garden and the frog game.
 import { FONT, esc, r1, wrap, dataUri, svgDoc } from './lib/svg.mjs';
 import { crew } from './lib/build.mjs';
@@ -8,7 +8,7 @@ const host = (u) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
 const LOOK = {
   ciboulot: { paper: '#fbf7f1', ink: '#2a2118', text: '#5a4c3f', accent: '#9a5f12', line: '#e6dccf', button: '#9a5f12', w: 524, wrap: 46,
-    slices: [{ pic: 'ciboulot/popote.jpg', w: 230, h: 158, at: 'mid' }, { pic: 'ciboulot/marmotti.jpg', w: 270, h: 191, at: 'bottom' }] },
+    slices: [{ pic: 'ciboulot/ecoute.jpg', w: 250, h: 167, at: 'bottom' }, { pic: 'ciboulot/marmotti.jpg', w: 250, h: 177, at: 'bottom' }] },
   'my-little-garden': { paper: '#f8f4ea', ink: '#2b4a47', text: '#4f6662', accent: '#27635f', title: '#e2557f', line: '#e4dccb', button: '#e2557f', pic: 'mlg/card.jpg', w: 480 },
 };
 
